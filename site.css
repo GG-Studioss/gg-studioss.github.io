@@ -149,6 +149,13 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
 .foot-links { display: flex; gap: 26px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
 .foot-links a:hover { color: var(--text); }
+.social { display: flex; gap: 12px; }
+.social a {
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--muted); transition: .2s;
+}
+.social a:hover { color: #fff; border-color: var(--red); background: rgba(232,32,42,.15); }
+.social svg { width: 19px; height: 19px; }
 .copy { color: #6b6b75; font-size: 13px; margin-top: 22px; }
 
 /* GAME PAGE */
