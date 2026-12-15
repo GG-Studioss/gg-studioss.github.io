@@ -3,493 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>GG Studio | Games by indiego Tech</title>
-  <meta name="description"
-        content="GG Studio is a game development studio partnered with indiego Tech, creating fun and engaging mobile games.">
-
-  <style>
-	  * {
-	  margin: 0;
-	  padding: 0;
-	  box-sizing: border-box;
-	  }
-
-	  html {
-	  scroll-behavior: smooth;
-	  }
-
-	  body {
-	  font-family: Arial, Helvetica, sans-serif;
-	  background: #0b1020;
-	  color: #ffffff;
-	  line-height: 1.6;
-	  }
-
-	  /* NAVBAR */
-	  nav {
-	  width: 100%;
-	  padding: 20px 8%;
-	  display: flex;
-	  justify-content: space-between;
-	  align-items: center;
-	  background: rgba(11, 16, 32, 0.95);
-	  border-bottom: 1px solid rgba(255,255,255,0.08);
-	  position: sticky;
-	  top: 0;
-	  z-index: 100;
-	  }
-
-	  .logo {
-	  display: flex;
-	  align-items: center;
-	  gap: 10px;
-	  font-size: 25px;
-	  font-weight: 800;
-	  letter-spacing: 1px;
-	  }
-
-	  .logo img {
-	  width: 48px;
-	  height: 48px;
-	  object-fit: cover;
-	  border-radius: 50%;
-	  }
-
-	  .logo span {
-	  color: #7c5cff;
-	  }
-
-	  nav ul {
-	  list-style: none;
-	  display: flex;
-	  gap: 30px;
-	  }
-
-	  nav a {
-	  color: #d9d9e3;
-	  text-decoration: none;
-	  font-size: 15px;
-	  transition: 0.3s;
-	  }
-
-	  nav a:hover {
-	  color: #8f75ff;
-	  }
-
-	  /* HERO */
-	  .hero {
-	  min-height: 82vh;
-	  display: flex;
-	  justify-content: center;
-	  align-items: center;
-	  text-align: center;
-	  padding: 80px 20px;
-	  background:
-	  radial-gradient(circle at 20% 30%, rgba(124,92,255,.22), transparent 35%),
-	  radial-gradient(circle at 80% 60%, rgba(42,194,255,.13), transparent 35%);
-	  }
-
-	  .hero-content {
-	  max-width: 850px;
-	  }
-
-	  .badge {
-	  display: inline-block;
-	  padding: 8px 16px;
-	  border-radius: 50px;
-	  background: rgba(124,92,255,.12);
-	  border: 1px solid rgba(124,92,255,.35);
-	  color: #ad9cff;
-	  font-size: 13px;
-	  margin-bottom: 22px;
-	  }
-
-	  .hero h1 {
-	  font-size: clamp(48px, 8vw, 85px);
-	  line-height: 1;
-	  margin-bottom: 22px;
-	  }
-
-	  .hero h1 span {
-	  background: linear-gradient(90deg, #8f75ff, #43c7ff);
-	  -webkit-background-clip: text;
-	  -webkit-text-fill-color: transparent;
-	  }
-
-	  .hero p {
-	  color: #aeb4c5;
-	  max-width: 650px;
-	  margin: auto;
-	  font-size: 18px;
-	  }
-
-	  .buttons {
-	  margin-top: 35px;
-	  display: flex;
-	  justify-content: center;
-	  gap: 15px;
-	  flex-wrap: wrap;
-	  }
-
-	  .btn {
-	  padding: 13px 25px;
-	  border-radius: 10px;
-	  text-decoration: none;
-	  font-weight: 600;
-	  transition: 0.25s;
-	  }
-
-	  .primary {
-	  background: #7257ff;
-	  color: white;
-	  }
-
-	  .primary:hover {
-	  background: #856eff;
-	  transform: translateY(-2px);
-	  }
-
-	  .secondary {
-	  border: 1px solid #3c4358;
-	  color: white;
-	  }
-
-	  .secondary:hover {
-	  border-color: #7257ff;
-	  background: rgba(114,87,255,.08);
-	  }
-
-	  /* GENERAL */
-	  section {
-	  padding: 90px 8%;
-	  }
-
-	  .section-title {
-	  text-align: center;
-	  margin-bottom: 45px;
-	  }
-
-	  .section-title h2 {
-	  font-size: 36px;
-	  margin-bottom: 10px;
-	  }
-
-	  .section-title p {
-	  color: #9299ab;
-	  }
-
-	  /* ABOUT */
-	  .about {
-	  background: #0e1426;
-	  }
-
-	  .about-content {
-	  max-width: 850px;
-	  margin: auto;
-	  text-align: center;
-	  color: #adb4c5;
-	  font-size: 17px;
-	  }
-
-	  .about-content strong {
-	  color: white;
-	  }
-
-	  /* GAMES */
-	  .games {
-	  background: #0b1020;
-	  }
-
-	  .game-grid {
-	  display: grid;
-	  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-	  gap: 25px;
-	  max-width: 1000px;
-	  margin: auto;
-	  }
-
-	  .game-card {
-	  background: #11182c;
-	  border: 1px solid #202942;
-	  border-radius: 18px;
-	  padding: 30px;
-	  transition: 0.3s;
-	  }
-
-	  .game-card:hover {
-	  transform: translateY(-6px);
-	  border-color: #7257ff;
-	  }
-
-	  .game-icon {
-    width: 65px;
-    height: 65px;
-    background: linear-gradient(135deg, #7257ff, #42c7ff);
-    border-radius: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 27px;
-    margin-bottom: 22px;
-}
-
-/* Only for real game images */
-.game-icon.image-icon {
-    overflow: hidden;
-    padding: 0;
-    background: none;
-}
-
-.game-icon.image-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-	  .game-card h3 {
-	  margin-bottom: 8px;
-	  font-size: 21px;
-	  }
-
-	  .game-card p {
-	  color: #9299ab;
-	  font-size: 14px;
-	  }
-
-	  /* COMPANY */
-	  .company {
-	  background: #0e1426;
-	  text-align: center;
-	  }
-
-	  .company-box {
-	  max-width: 750px;
-	  margin: auto;
-	  padding: 45px;
-	  background: #11182c;
-	  border: 1px solid #242e48;
-	  border-radius: 20px;
-	  }
-
-	  .company-box h3 {
-	  font-size: 27px;
-	  margin-bottom: 15px;
-	  }
-
-	  .company-box h3 span {
-	  color: #8f75ff;
-	  }
-
-	  .company-box p {
-	  color: #a5acbd;
-	  }
-
-	  /* CONTACT */
-	  .contact {
-	  text-align: center;
-	  }
-
-	  .contact p {
-	  color: #a3aabc;
-	  margin-bottom: 25px;
-	  }
-
-	  /* FOOTER */
-	  footer {
-	  border-top: 1px solid #20273a;
-	  padding: 35px 8%;
-	  text-align: center;
-	  color: #737b8f;
-	  font-size: 14px;
-	  }
-
-	  footer a {
-	  color: #a99aff;
-	  text-decoration: none;
-	  }
-
-	  footer a:hover {
-	  text-decoration: underline;
-	  }
-
-	  /* MOBILE */
-	  @media(max-width: 650px) {
-	  nav {
-	  padding: 18px 6%;
-	  }
-
-	  nav ul {
-	  gap: 13px;
-	  }
-
-	  nav ul li:nth-child(2) {
-	  display: none;
-	  }
-
-	  .hero {
-	  min-height: 75vh;
-	  }
-
-	  section {
-	  padding: 70px 6%;
-	  }
-
-	  .company-box {
-	  padding: 30px 20px;
-	  }
-	  }
-  </style>
+  <title>GG Studio | Independent Game Studio</title>
+  <meta name="description" content="GG Studio is an independent game studio making simple, clever and good-looking mobile games.">
+  <meta property="og:title" content="GG Studio | Independent Game Studio">
+  <meta property="og:description" content="Simple to play, clever to master. Mobile games by GG Studio.">
+  <meta property="og:image" content="https://gg-studioss.github.io/waterplant/screenshots/2.jpg">
+  <link rel="icon" href="gg-studio-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
-
 <body>
 
-<nav>
-	<div class="logo">
-		<img src="gg-studio-logo.png" alt="GG Studio Logo">
-			<div>
-				<span>Studio</span>
-			</div>
-		</div>
-
+<nav class="nav">
+  <a class="brand" href="#top">
+    <img src="gg-studio-logo.png" alt="GG Studio logo">
+    <span>GG <b>Studio</b></span>
+  </a>
   <ul>
-    <li><a href="#about">About</a></li>
     <li><a href="#games">Games</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about">Studio</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
 </nav>
 
-
-<header class="hero">
-  <div class="hero-content">
-
-    <div class="badge">A Game Studio partnered with indiego Tech</div>
-
-    <h1>We Make <span>Good Games.</span></h1>
-
+<header class="hero" id="top">
+  <div class="hero-text">
+    <div class="eyebrow">Independent game studio</div>
+    <h1>Simple to play.<br><span>Clever to master.</span></h1>
     <p>
-      GG Studio creates fun, accessible and engaging gaming experiences
-      for players around the world.
+      GG Studio makes mobile games with one-finger controls, fresh ideas
+      and a clean look, for players everywhere.
     </p>
-
     <div class="buttons">
-      <a href="#games" class="btn primary">Explore Our Games</a>
-      <a href="#about" class="btn secondary">About GG Studio</a>
+      <a href="#games" class="btn btn-red">See our games</a>
+      <a href="waterplant/" class="btn btn-ghost">New: Water Plant Illusion &rarr;</a>
     </div>
-
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="phone phone-back"><img src="waterplant/screenshots/3.jpg" alt=""></div>
+    <div class="phone phone-front"><img src="waterplant/screenshots/2.jpg" alt=""></div>
   </div>
 </header>
 
-
-<section class="about" id="about">
-
-  <div class="section-title">
-    <h2>About GG Studio</h2>
-    <p>Games made for everyone.</p>
+<section class="featured" id="games">
+  <div class="section-head">
+    <div class="eyebrow">In development</div>
+    <h2>Water Plant Illusion</h2>
   </div>
 
-  <div class="about-content">
-    <p>
-      <strong>GG Studio</strong> is a game development and publishing studio
-      focused on creating enjoyable mobile gaming experiences.
-      We develop games with simple mechanics, satisfying gameplay and
-      experiences that players can enjoy anywhere.
-      <br><br>
-      GG Studio operates in partnership with
-      <strong>indiego Tech</strong>.
-    </p>
+  <div class="featured-grid">
+    <div class="featured-text">
+      <p class="lead">
+        Turn an impossible desert so a little water drop reaches Sprout, a thirsty plant.
+        What looks joined on screen is joined for the drop.
+      </p>
+      <ul class="facts">
+        <li><b>Genre</b> 3D optical-illusion puzzle</li>
+        <li><b>Platforms</b> Android, iOS, web</li>
+        <li><b>Status</b> 15-level demo playable, full game in 2028</li>
+        <li><b>Engine</b> Unity 6</li>
+      </ul>
+      <a href="waterplant/" class="btn btn-red">Learn more</a>
+    </div>
+    <div class="shots">
+      <img src="waterplant/screenshots/1.jpg" alt="Water Plant Illusion main menu">
+      <img src="waterplant/screenshots/2.jpg" alt="Level 7, Skyline Hop">
+      <img src="waterplant/screenshots/4.jpg" alt="Sprout is happy after a win">
+    </div>
   </div>
-
 </section>
 
-
-<section class="games" id="games">
-
-  <div class="section-title">
-    <h2>Our Games</h2>
-    <p>Discover games from GG Studio.</p>
+<section class="games">
+  <div class="section-head">
+    <div class="eyebrow">Our games</div>
+    <h2>Made by GG Studio</h2>
   </div>
 
   <div class="game-grid">
+    <a class="game-card" href="waterplant/">
+      <img class="game-icon" src="waterplant/icon.jpg" alt="Water Plant Illusion icon">
+      <div>
+        <span class="tag tag-red">Coming 2028</span>
+        <h3>Water Plant Illusion</h3>
+        <p>Turn the camera until the impossible path lines up, then let the drop roll.</p>
+      </div>
+    </a>
 
     <div class="game-card">
-     <div class="game-icon image-icon">
-    <img src="icon.jpg" alt="Arrow Escape Puzzle">
-</div>
-
-      <h3>Arrow Escape Puzzle</h3>
-
-      <p>
-        Think carefully, clear the paths and help every arrow escape.
-        Featuring classic Arrow Escape gameplay and Chain Mode challenges.
-      </p>
+      <img class="game-icon" src="icon.jpg" alt="Arrow Escape Puzzle icon">
+      <div>
+        <span class="tag">Out now</span>
+        <h3>Arrow Escape Puzzle</h3>
+        <p>Think carefully, clear the paths and help every arrow escape. Classic mode and Chain Mode challenges.</p>
+      </div>
     </div>
 
-
-    <div class="game-card">
-      <div class="game-icon">🎮</div>
-
-      <h3>More Games Coming</h3>
-
-      <p>
-        We're working on new mobile gaming experiences.
-        More releases from GG Studio are on the way.
-      </p>
+    <div class="game-card game-card-soon">
+      <div class="game-icon game-icon-empty">+</div>
+      <div>
+        <span class="tag">In the works</span>
+        <h3>More games coming</h3>
+        <p>New puzzle ideas are in development. Follow along for news.</p>
+      </div>
     </div>
-
   </div>
-
 </section>
 
-
-<section class="company">
-
-  <div class="company-box">
-
-    <h3>Partnered with <span>indiego Tech</span></h3>
-
-    <p>
-      GG Studio is a game studio operating in partnership with
-      indiego Tech, supporting the development and publishing of
-      interactive entertainment experiences.
-    </p>
-
+<section class="about" id="about">
+  <div class="section-head">
+    <div class="eyebrow">The studio</div>
+    <h2>Small studio, big ideas</h2>
   </div>
-
+  <p class="about-text">
+    GG Studio is an independent game studio. We design, build and publish our own games,
+    focusing on mechanics that are easy to learn and hard to put down.
+  </p>
+  <div class="values">
+    <div class="value">
+      <div class="value-num">01</div>
+      <h3>Easy to pick up</h3>
+      <p>One finger is enough. No long tutorials, no clutter.</p>
+    </div>
+    <div class="value">
+      <div class="value-num">02</div>
+      <h3>One fresh idea</h3>
+      <p>Every game is built around a single twist you have not played before.</p>
+    </div>
+    <div class="value">
+      <div class="value-num">03</div>
+      <h3>Made with care</h3>
+      <p>Clean art, calm sound and careful testing on every level.</p>
+    </div>
+  </div>
 </section>
-
 
 <section class="contact" id="contact">
-
-  <div class="section-title">
-    <h2>Contact Us</h2>
+  <div class="contact-box">
+    <h2>Get in touch</h2>
+    <p>Questions about our games, press, or working together? We would love to hear from you.</p>
+    <a href="mailto:hr.ggstudios@gmail.com" class="btn btn-red">hr.ggstudios@gmail.com</a>
   </div>
-
-  <p>
-    Need support with one of our games or want to get in touch?
-  </p>
-
-  <!-- CHANGE THIS EMAIL -->
-  <a href="mailto:hr.ggstudios@gmail.com" class="btn primary">
-    Contact GG Studio
-  </a>
-
 </section>
 
-
 <footer>
-
-  <p>
-    © 2026 GG Studio. All rights reserved.
-    <br><br>
-
-    A partner studio of <strong>indiego Tech</strong>
-    &nbsp;•&nbsp;
-
-    <!-- CHANGE PRIVACY POLICY LINK -->
-    <a href="privacy.html">Privacy Policy</a>
-  </p>
-
+  <div class="foot">
+    <a class="brand" href="#top">
+      <img src="gg-studio-logo.png" alt="">
+      <span>GG <b>Studio</b></span>
+    </a>
+    <div class="foot-links">
+      <a href="#games">Games</a>
+      <a href="waterplant/">Water Plant Illusion</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
 </footer>
 
 </body>
