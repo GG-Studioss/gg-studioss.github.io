@@ -34,20 +34,27 @@
     canvas.className = "phone";
     document.getElementById("turn").className = "phone";
   }
+  // Two builds: phones and tablets read ASTC textures directly (smaller download, a third of the memory);
+  // desktop graphics cannot, so they get the DXT build instead of unpacking every texture at load.
+  var build = "Build";
+  try {
+    var gl = document.createElement("canvas").getContext("webgl2");
+    if (gl && gl.getExtension("WEBGL_compressed_texture_astc")) build = "BuildASTC";
+  } catch (e) {}
   var config = {
     arguments: [],
-    dataUrl: "Build/web.data.unityweb",
-    frameworkUrl: "Build/web.framework.js.unityweb",
-    codeUrl: "Build/web.wasm.unityweb",
+    dataUrl: build + "/web.data.unityweb",
+    frameworkUrl: build + "/web.framework.js.unityweb",
+    codeUrl: build + "/web.wasm.unityweb",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "GG Studio",
     productName: "Cubic Odyssey",
-    productVersion: "0.1.0-web-2026-12-18",
+    productVersion: "0.1.1-web-2026-12-18",
     autoSyncPersistentDataPath: true,   // saves (IndexedDB) survive a reload
     showBanner: function (m, t) { if (t == "error") document.getElementById("msg").textContent = m; }
   };
   var s = document.createElement("script");
-  s.src = "Build/web.loader.js";
+  s.src = build + "/web.loader.js";
   s.onload = function () {
     createUnityInstance(canvas, config, function (p) { document.getElementById("fill").style.width = (100 * p) + "%"; })
       .then(function () { document.getElementById("bar").remove(); document.getElementById("msg").remove(); })
