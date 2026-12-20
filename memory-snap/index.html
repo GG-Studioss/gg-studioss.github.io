@@ -21,6 +21,9 @@
     .wide-back  { right: 22%; top: 30px;  transform: rotate(-5deg); opacity: .85; }
     .wide-front { right: 2%;  top: 230px; transform: rotate(3deg); z-index: 2; }
     .gallery-wide { grid-template-columns: repeat(3, 1fr); }
+    .video { max-width: 960px; margin: auto; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+             border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+    .video iframe { width: 100%; height: 100%; border: 0; display: block; }
     .subtitle { display: block; font-size: .45em; font-weight: 700; letter-spacing: 0; color: var(--red2); margin-top: 10px; }
     @media (max-width: 900px) {
       .wide { width: min(300px, 75%); }
@@ -60,7 +63,7 @@
     </p>
     <div class="buttons">
       <a href="https://apps.apple.com/app/memory-snap-detective-recall/id6830852938" target="_blank" rel="noopener" class="btn btn-red">Free on the App Store</a>
-      <a href="#screens" class="btn btn-ghost">See screenshots</a>
+      <a href="#video" class="btn btn-ghost">Watch gameplay</a>
       <a href="../#contact" class="btn btn-ghost">Press &amp; contact</a>
     </div>
   </div>
@@ -82,7 +85,18 @@
   </div>
 </section>
 
-<section>
+<section id="video">
+  <div class="section-head">
+    <div class="eyebrow">Gameplay</div>
+    <h2>See a case in action</h2>
+  </div>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/p82hVO3wD9Q" title="Memory Snap: Detective Recall gameplay" loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+</section>
+
+<section class="featured">
   <div class="section-head">
     <div class="eyebrow">How it plays</div>
     <h2>Scan. Recall. Solve the case.</h2>
@@ -106,7 +120,7 @@
   </div>
 </section>
 
-<section class="featured">
+<section>
   <div class="featured-grid">
     <div class="featured-text">
       <div class="eyebrow">Facts</div>
