@@ -80,11 +80,11 @@ h1, h2, h3 { font-family: Sora, Inter, Arial, sans-serif; line-height: 1.15; }
 .hero-slide { position: absolute; inset: 0; opacity: 0; transform: translateY(18px) scale(.97);
               transition: opacity .8s ease, transform .8s ease; pointer-events: none; }
 .hero-slide.is-active { opacity: 1; transform: none; }
-.hero-slide .wide { position: absolute; width: min(400px, 75%); border-radius: 22px; overflow: hidden;
+.hero-slide .wide { position: absolute; width: min(600px, 92%); border-radius: 22px; overflow: hidden;
                     border: 6px solid #1d1d23; box-shadow: 0 30px 60px rgba(0,0,0,.55); }
 .hero-slide .wide img { width: 100%; }
-.hero-slide .wide-back  { right: 22%; top: 60px;  transform: rotate(-5deg); opacity: .85; }
-.hero-slide .wide-front { right: 2%;  top: 250px; transform: rotate(3deg); z-index: 2; }
+.hero-slide .wide-back  { left: 0;  top: 20px;  transform: rotate(-4deg); opacity: .85; }
+.hero-slide .wide-front { right: 0; top: 210px; transform: rotate(3deg); z-index: 2; }
 .hero-caption { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
 #hero-game { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; transition: color .2s; }
 #hero-game:hover { color: var(--text); }
@@ -199,9 +199,9 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
   .phone { width: 180px; }
   .phone-front { right: 8%; }
   .phone-back { right: 42%; }
-  .hero-slide .wide { width: min(300px, 75%); }
-  .hero-slide .wide-back { right: 30%; top: 50px; }
-  .hero-slide .wide-front { top: 210px; }
+  .hero-slide .wide { width: min(440px, 80%); }
+  .hero-slide .wide-back { left: 4%; top: 20px; }
+  .hero-slide .wide-front { right: 4%; top: 175px; }
   .values, .features { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }
@@ -213,6 +213,7 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
   .hero { padding: 40px 5%; }
   .shots img:nth-child(2) { transform: none; }
   .game-card { flex-direction: column; }
-  .hero-slide .wide { width: min(230px, 75%); }
-  .hero-slide .wide-front { top: 180px; }
+  .hero-slide .wide { width: 88%; border-width: 4px; border-radius: 16px; }
+  .hero-slide .wide-back { left: 0; top: 50px; }
+  .hero-slide .wide-front { right: 0; top: 205px; }
 }
