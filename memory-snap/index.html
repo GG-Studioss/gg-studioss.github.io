@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Snap: Detective Recall | GG Studio</title>
+  <meta name="description" content="Memory Snap: Detective Recall is a photographic memory game with a detective twist. Walk through a 3D room, remember every detail, then crack the case. Free on iPhone and iPad.">
+  <meta property="og:title" content="Memory Snap: Detective Recall | GG Studio">
+  <meta property="og:description" content="Walk through a room, remember every detail, then crack the case. Free on iPhone and iPad.">
+  <meta property="og:image" content="https://gg-studioss.github.io/memory-snap/screenshots/1.jpg">
+  <link rel="icon" href="../memorysnap-icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    /* Memory Snap is a landscape game: wide frames instead of phones. */
+    .wide { position: absolute; width: min(400px, 75%); border-radius: 22px; overflow: hidden;
+            border: 6px solid #1d1d23; box-shadow: 0 30px 60px rgba(0,0,0,.55); }
+    .wide img { display: block; width: 100%; }
+    .wide-back  { right: 22%; top: 30px;  transform: rotate(-5deg); opacity: .85; }
+    .wide-front { right: 2%;  top: 230px; transform: rotate(3deg); z-index: 2; }
+    .gallery-wide { grid-template-columns: repeat(3, 1fr); }
+    .subtitle { display: block; font-size: .45em; font-weight: 700; letter-spacing: 0; color: var(--red2); margin-top: 10px; }
+    @media (max-width: 900px) {
+      .wide { width: min(300px, 75%); }
+      .wide-back { right: 30%; }
+      .wide-front { top: 190px; }
+      .gallery-wide { grid-template-columns: 1fr; max-width: 640px; }
+    }
+    @media (max-width: 560px) {
+      .wide { width: min(230px, 75%); }
+      .wide-front { top: 150px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="../">
+    <img src="../gg-studio-logo.png" alt="GG Studio logo">
+    <span>GG <b>Studio</b></span>
+  </a>
+  <ul>
+    <li><a href="../#games">Games</a></li>
+    <li><a href="../#about">Studio</a></li>
+    <li><a href="../#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="page-hero">
+  <div>
+    <img class="icon-lg" src="../memorysnap-icon.jpg" alt="Memory Snap: Detective Recall icon">
+    <span class="tag">Out now &middot; iPhone and iPad</span>
+    <h1 style="margin-top:16px">Memory Snap<span class="subtitle">Detective Recall</span></h1>
+    <p>
+      Walk through a 3D room for a few seconds and take in every detail. Then the screen goes dark
+      and the questions begin. What color was the mug? Was the lamp there? Remember it all,
+      question the suspects and catch the one who is lying.
+    </p>
+    <div class="buttons">
+      <a href="https://apps.apple.com/app/memory-snap-detective-recall/id6830852938" target="_blank" rel="noopener" class="btn btn-red">Free on the App Store</a>
+      <a href="#screens" class="btn btn-ghost">See screenshots</a>
+      <a href="../#contact" class="btn btn-ghost">Press &amp; contact</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="wide wide-back"><img src="screenshots/2.jpg" alt=""></div>
+    <div class="wide wide-front"><img src="screenshots/1.jpg" alt=""></div>
+  </div>
+</header>
+
+<section class="featured" id="screens">
+  <div class="section-head">
+    <div class="eyebrow">Screenshots</div>
+    <h2>Look closely. Remember everything.</h2>
+  </div>
+  <div class="gallery gallery-wide">
+    <figure><img src="screenshots/1.jpg" alt="Scanning the Harbor Cafe kitchen with a countdown timer"><figcaption>Scan the room before time runs out</figcaption></figure>
+    <figure><img src="screenshots/2.jpg" alt="Question: What color was the plant?"><figcaption>Answer from memory</figcaption></figure>
+    <figure><img src="screenshots/3.jpg" alt="Interrogation with three suspects"><figcaption>Question three suspects and catch the liar</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">How it plays</div>
+    <h2>Scan. Recall. Solve the case.</h2>
+  </div>
+  <div class="features">
+    <div class="value">
+      <div class="value-num">01</div>
+      <h3>Scan the room</h3>
+      <p>Walk freely through a detailed 3D room in first person. You only get a few seconds, so look at everything.</p>
+    </div>
+    <div class="value">
+      <div class="value-num">02</div>
+      <h3>Answer from memory</h3>
+      <p>Colors, counts, what was there and where it stood. Every try shuffles the objects, so a retry is always a fresh test.</p>
+    </div>
+    <div class="value">
+      <div class="value-num">03</div>
+      <h3>Catch the liar</h3>
+      <p>Scan the room again after the crime and spot what changed. Then hear three suspects out and find who is hiding the truth.</p>
+    </div>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="featured-grid">
+    <div class="featured-text">
+      <div class="eyebrow">Facts</div>
+      <h2 style="font-size:34px;margin-bottom:24px">At a glance</h2>
+      <ul class="facts">
+        <li><b>Developer</b> GG Studio (independent)</li>
+        <li><b>Genre</b> Photographic memory and detective puzzle</li>
+        <li><b>Platforms</b> iPhone and iPad, landscape</li>
+        <li><b>Price</b> Free with ads, optional in-app purchases</li>
+        <li><b>Cases</b> 8 detective mysteries in Season 1, &ldquo;The Harbor Files&rdquo;</li>
+        <li><b>Training</b> 30 levels from Easy to Hard</li>
+        <li><b>Rooms</b> 7 hand-built 3D rooms</li>
+        <li><b>Languages</b> English, Japanese, Portuguese (Brazil), Spanish, French, German, Italian</li>
+        <li><b>Play</b> Works offline, no account needed</li>
+        <li><b>Age</b> 9+, light theft mysteries with no violence</li>
+      </ul>
+    </div>
+    <div class="featured-text">
+      <div class="eyebrow">Memory questions</div>
+      <h2 style="font-size:34px;margin-bottom:24px">Five ways to test you</h2>
+      <ul class="facts">
+        <li><b>Color</b> What color was the mug?</li>
+        <li><b>Was it there?</b> Yes or no</li>
+        <li><b>How many?</b> Count the apples, books or candles</li>
+        <li><b>Spot it</b> Which of 4 objects was in the room</li>
+        <li><b>Where?</b> What was on the counter or next to the lamp</li>
+        <li><b>Help</b> A talking coach, a guided first case, and a second chance after a wrong answer</li>
+        <li><b>Access</b> Colorblind patterns, Reduce Motion and text size options</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <a class="brand" href="../">
+      <img src="../gg-studio-logo.png" alt="">
+      <span>GG <b>Studio</b></span>
+    </a>
+    <div class="foot-links">
+      <a href="../#games">Games</a>
+      <a href="../#contact">Contact</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+    <div class="social">
+      <a href="https://www.instagram.com/gg.studio11/" target="_blank" rel="noopener" aria-label="GG Studio on Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.facebook.com/gg.studio11" target="_blank" rel="noopener" aria-label="GG Studio on Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 11h8"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@gg.studio11" target="_blank" rel="noopener" aria-label="GG Studio on TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 3v12.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13 3c.5 2.8 2.5 4.6 5.5 4.8"/></svg>
+      </a>
+      <a href="https://whatsapp.com/channel/0029Vb6amxM2kNFhG5dQ492k" target="_blank" rel="noopener" aria-label="GG Studio WhatsApp channel" title="WhatsApp channel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
