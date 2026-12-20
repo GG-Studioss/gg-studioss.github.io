@@ -47,6 +47,8 @@ h1, h2, h3 { font-family: Sora, Inter, Arial, sans-serif; line-height: 1.15; }
   display: inline-block; padding: 13px 24px; border-radius: 12px;
   font-weight: 600; font-size: 15px; text-decoration: none; transition: .2s;
 }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.btn svg { width: 18px; height: 18px; flex: none; }
 .btn-red { background: var(--red); color: #fff; box-shadow: 0 8px 24px rgba(232,32,42,.25); }
 .btn-red:hover { background: var(--red2); transform: translateY(-2px); }
 .btn-ghost { border: 1px solid var(--line); color: var(--text); }
