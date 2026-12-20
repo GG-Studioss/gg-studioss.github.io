@@ -85,6 +85,8 @@ h1, h2, h3 { font-family: Sora, Inter, Arial, sans-serif; line-height: 1.15; }
 /* --w is the frame width. Margins in % follow the width, so the pair stays a diagonal,
    corner-overlapping stack centred in the box at any size. */
 .hero-slide { --w: min(520px, 70%); }
+/* Game pages give the art a full half of the hero, so the frames may fill more of it. */
+.page-hero .hero-slide { --w: min(540px, 88%); }
 .hero-slide .wide { position: absolute; width: var(--w); border-radius: 22px; overflow: hidden;
                     border: 6px solid #1d1d23; box-shadow: 0 30px 60px rgba(0,0,0,.55); }
 .hero-slide .wide img { width: 100%; }
@@ -248,6 +250,7 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
   .phone-front { right: 8%; }
   .phone-back { right: 42%; }
   .hero-slide { --w: min(400px, 66%); }
+  .page-hero .hero-slide { --w: min(440px, 72%); }
   .hero-slide .wide-back { left: 8%; }
   .hero-slide .wide-front { right: 8%; }
   .values, .features { grid-template-columns: 1fr; }
@@ -263,6 +266,8 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
   .shots img:nth-child(2) { transform: none; }
   .game-card { flex-direction: column; }
   .hero-slide { --w: 76%; }
+  .page-hero .hero-slide { --w: 80%; }
+  .page-hero .hero-art-wide { height: 340px; }
   .hero-slide .wide { border-width: 4px; border-radius: 16px; }
   .hero-slide .wide-back { left: 0; }
   .hero-slide .wide-front { right: 0; }

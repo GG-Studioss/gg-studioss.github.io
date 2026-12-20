@@ -12,25 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css?v=20261221e">
+  <link rel="stylesheet" href="../site.css?v=20261221f">
   <style>
-    /* Police Pursuit is a landscape game: wide frames instead of phones. */
-    .wide { position: absolute; width: min(400px, 75%); border-radius: 22px; overflow: hidden;
-            border: 6px solid #1d1d23; box-shadow: 0 30px 60px rgba(0,0,0,.55); }
-    .wide img { display: block; width: 100%; }
-    .wide-back  { right: 22%; top: 30px;  transform: rotate(-5deg); opacity: .85; }
-    .wide-front { right: 2%;  top: 230px; transform: rotate(3deg); z-index: 2; }
     .gallery-wide { grid-template-columns: repeat(3, 1fr); }
     .subtitle { display: block; font-size: .45em; font-weight: 700; letter-spacing: 0; color: var(--red2); margin-top: 10px; }
     @media (max-width: 900px) {
-      .wide { width: min(300px, 75%); }
-      .wide-back { right: 30%; }
-      .wide-front { top: 190px; }
       .gallery-wide { grid-template-columns: 1fr; max-width: 640px; }
-    }
-    @media (max-width: 560px) {
-      .wide { width: min(230px, 75%); }
-      .wide-front { top: 150px; }
     }
   </style>
 </head>
@@ -64,9 +51,11 @@
       <a href="../#contact" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Press &amp; contact</a>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="wide wide-back"><img src="screenshots/1.jpg" alt=""></div>
-    <div class="wide wide-front"><img src="screenshots/2.jpg" alt=""></div>
+  <div class="hero-art hero-art-wide" aria-hidden="true">
+    <div class="hero-slide is-active">
+      <div class="wide wide-back"><img src="screenshots/1.jpg" alt=""></div>
+      <div class="wide wide-front"><img src="screenshots/2.jpg" alt=""></div>
+    </div>
   </div>
 </header>
 
