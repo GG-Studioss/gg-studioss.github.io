@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261221c">
+  <link rel="stylesheet" href="site.css?v=20261221d">
 </head>
 <body>
 
@@ -178,6 +178,23 @@
   </div>
 </section>
 
+<section class="support" id="support" data-donate-only hidden>
+  <div class="section-head">
+    <div class="eyebrow">Support the studio</div>
+    <h2>Help us make the next game</h2>
+  </div>
+  <div class="support-box">
+    <div class="support-heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>
+    </div>
+    <div class="support-copy">
+      <p>GG Studio is a small, independent studio. If our games have given you a good moment, supporting us on Patreon helps us spend more time making new ones. Every bit is appreciated, and so is simply playing and sharing our games.</p>
+      <p class="support-note">Opens our Patreon page in a new tab.</p>
+    </div>
+    <a class="btn btn-red" data-donate-link href="#support">Support us on Patreon</a>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="contact-box">
     <h2>Get in touch</h2>
@@ -198,6 +215,7 @@
       <a href="cubicodyssey/">Cubic Odyssey</a>
       <a href="memory-snap/">Memory Snap</a>
       <a href="police-pursuit/">Police Pursuit</a>
+      <a href="#support" data-donate-only hidden>Support us</a>
       <a href="privacy.html">Privacy Policy</a>
     </div>
     <div class="social">
@@ -263,6 +281,7 @@
     restart();
   })();
 </script>
+<script src="donate.js?v=20261221d"></script>
 
 </body>
 </html>
