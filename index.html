@@ -41,9 +41,29 @@
       <a href="waterplant/" class="btn btn-ghost">New: Water Plant Illusion &rarr;</a>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="phone phone-back"><img src="waterplant/screenshots/3.jpg" alt=""></div>
-    <div class="phone phone-front"><img src="waterplant/screenshots/2.jpg" alt=""></div>
+  <div class="hero-visual">
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-slide is-active" data-name="Water Plant Illusion" data-href="waterplant/">
+        <div class="phone phone-back"><img src="waterplant/screenshots/3.jpg" alt=""></div>
+        <div class="phone phone-front"><img src="waterplant/screenshots/2.jpg" alt=""></div>
+      </div>
+      <div class="hero-slide" data-name="Cubic Odyssey" data-href="cubicodyssey/">
+        <div class="wide wide-back"><img data-src="cubicodyssey/screenshots/3.jpg" alt=""></div>
+        <div class="wide wide-front"><img data-src="cubicodyssey/screenshots/2.jpg" alt=""></div>
+      </div>
+      <div class="hero-slide" data-name="Memory Snap" data-href="memory-snap/">
+        <div class="wide wide-back"><img data-src="memory-snap/screenshots/2.jpg" alt=""></div>
+        <div class="wide wide-front"><img data-src="memory-snap/screenshots/1.jpg" alt=""></div>
+      </div>
+      <div class="hero-slide" data-name="Police Pursuit" data-href="police-pursuit/">
+        <div class="wide wide-back"><img data-src="police-pursuit/screenshots/1.jpg" alt=""></div>
+        <div class="wide wide-front"><img data-src="police-pursuit/screenshots/2.jpg" alt=""></div>
+      </div>
+    </div>
+    <div class="hero-caption">
+      <a id="hero-game" href="waterplant/">Water Plant Illusion &rarr;</a>
+      <div class="hero-dots" role="group" aria-label="Choose a game to show"></div>
+    </div>
   </div>
 </header>
 
@@ -197,6 +217,52 @@
   </div>
   <p class="copy">&copy; 2026 GG Studio. Good games, well played. All rights reserved.</p>
 </footer>
+
+<script>
+  // Hero slideshow: shows each game's screenshots in turn.
+  (function () {
+    var slides = [].slice.call(document.querySelectorAll(".hero-slide"));
+    var link = document.getElementById("hero-game");
+    var dotsBox = document.querySelector(".hero-dots");
+    var visual = document.querySelector(".hero-visual");
+    var current = 0, timer = null, paused = false;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Load the other games' screenshots after the page itself has loaded.
+    window.addEventListener("load", function () {
+      document.querySelectorAll(".hero-slide img[data-src]").forEach(function (img) {
+        img.src = img.getAttribute("data-src");
+      });
+    });
+
+    var dots = slides.map(function (slide, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Show " + slide.dataset.name);
+      b.onclick = function () { show(i); restart(); };
+      dotsBox.appendChild(b);
+      return b;
+    });
+
+    function show(i) {
+      slides[current].classList.remove("is-active");
+      dots[current].removeAttribute("aria-current");
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add("is-active");
+      dots[current].setAttribute("aria-current", "true");
+      link.href = slides[current].dataset.href;
+      link.innerHTML = slides[current].dataset.name + " &rarr;";
+    }
+    function restart() {
+      clearInterval(timer);
+      if (!still) timer = setInterval(function () { if (!paused && !document.hidden) show(current + 1); }, 4500);
+    }
+    visual.addEventListener("mouseenter", function () { paused = true; });
+    visual.addEventListener("mouseleave", function () { paused = false; });
+    show(0);
+    restart();
+  })();
+</script>
 
 </body>
 </html>

@@ -76,6 +76,24 @@ h1, h2, h3 { font-family: Sora, Inter, Arial, sans-serif; line-height: 1.15; }
 .phone-front { right: 12%; top: 40px; transform: rotate(4deg); z-index: 2; }
 .phone-back { right: 46%; top: 0; transform: rotate(-6deg); opacity: .85; }
 
+/* HERO SLIDESHOW: one slide per game, crossfading in a loop */
+.hero-slide { position: absolute; inset: 0; opacity: 0; transform: translateY(18px) scale(.97);
+              transition: opacity .8s ease, transform .8s ease; pointer-events: none; }
+.hero-slide.is-active { opacity: 1; transform: none; }
+.hero-slide .wide { position: absolute; width: min(400px, 75%); border-radius: 22px; overflow: hidden;
+                    border: 6px solid #1d1d23; box-shadow: 0 30px 60px rgba(0,0,0,.55); }
+.hero-slide .wide img { width: 100%; }
+.hero-slide .wide-back  { right: 22%; top: 60px;  transform: rotate(-5deg); opacity: .85; }
+.hero-slide .wide-front { right: 2%;  top: 250px; transform: rotate(3deg); z-index: 2; }
+.hero-caption { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
+#hero-game { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; transition: color .2s; }
+#hero-game:hover { color: var(--text); }
+.hero-dots { display: flex; gap: 8px; }
+.hero-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--line);
+                    cursor: pointer; transition: width .3s, background .3s; }
+.hero-dots button[aria-current] { width: 24px; background: var(--red); }
+@media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+
 /* SECTIONS */
 section { padding: 100px 7%; }
 .section-head { text-align: center; margin-bottom: 50px; }
@@ -181,6 +199,9 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
   .phone { width: 180px; }
   .phone-front { right: 8%; }
   .phone-back { right: 42%; }
+  .hero-slide .wide { width: min(300px, 75%); }
+  .hero-slide .wide-back { right: 30%; top: 50px; }
+  .hero-slide .wide-front { top: 210px; }
   .values, .features { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }
@@ -192,4 +213,6 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
   .hero { padding: 40px 5%; }
   .shots img:nth-child(2) { transform: none; }
   .game-card { flex-direction: column; }
+  .hero-slide .wide { width: min(230px, 75%); }
+  .hero-slide .wide-front { top: 180px; }
 }
