@@ -11,6 +11,9 @@
  *   [data-donate-link]  links whose href is set to DONATE_URL
  *   [data-donate-only]  elements kept hidden (via the hidden attribute) until a link is set
  *   <script src="donate.js" data-game="Game name">  adds the "Enjoying ...?" popup on a game page
+ *
+ * Every page that loads this file also gets a small floating "Support us on Patreon"
+ * button in the bottom corner. It steps aside while the game-page popup is open.
  */
 (function () {
   "use strict";
@@ -22,6 +25,7 @@
   var ENGAGED_MS = 40000;      // ...or spent 40 seconds on it (tab visible), whichever comes first
   var KEY_HIDE = "gg-donate-hide-until";
   var KEY_SEEN = "gg-donate-seen";
+  var PATREON_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>';
 
   var script = document.currentScript;
   var gameName = script && script.getAttribute("data-game");
@@ -43,6 +47,17 @@
   document.querySelectorAll("[data-donate-only]").forEach(function (el) {
     el.hidden = false;
   });
+
+  // Floating button, on every page.
+  var fab = document.createElement("a");
+  fab.className = "donate-fab";
+  fab.href = DONATE_URL;
+  fab.target = "_blank";
+  fab.rel = "noopener";
+  fab.innerHTML = PATREON_ICON + "<span>Support us on Patreon</span>";
+  document.body.appendChild(fab);
+  document.body.classList.add("has-donate-fab"); // footer leaves room for it
+  function fabVisible(on) { fab.classList.toggle("is-hidden", !on); }
 
   if (!gameName) return; // the popup is only for game pages
 
@@ -85,6 +100,7 @@
     remember();
     document.removeEventListener("keydown", onKey);
     card.classList.remove("is-open");
+    fabVisible(true);
     var el = card;
     card = null;
     setTimeout(function () { el.remove(); }, 400);
@@ -115,7 +131,7 @@
         '</div>' +
       '</div>' +
       '<div class="donate-pop-actions">' +
-        '<a class="btn btn-red" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>Support on Patreon</a>' +
+        '<a class="btn btn-red" target="_blank" rel="noopener">' + PATREON_ICON + 'Support on Patreon</a>' +
         '<button type="button" class="donate-pop-later">Maybe later</button>' +
       '</div>';
     card.querySelector(".donate-pop-title").textContent = "Enjoying " + gameName + "?";
@@ -126,6 +142,7 @@
     card.querySelector(".donate-pop-later").addEventListener("click", close);
     document.addEventListener("keydown", onKey);
 
+    fabVisible(false);
     document.body.appendChild(card);
     card.getBoundingClientRect(); // let the start position apply, so it slides in
     card.classList.add("is-open");
