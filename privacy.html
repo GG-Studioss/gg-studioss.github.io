@@ -1,48 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy | GG Studio</title>
-<meta name="description" content="Privacy Policy for games developed and published by GG Studio on iOS and Android.">
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { font-family:Arial,Helvetica,sans-serif; background:#0b1020; color:#fff; line-height:1.7; }
-  nav { width:100%; padding:20px 8%; display:flex; justify-content:space-between; align-items:center; background:rgba(11,16,32,.95); border-bottom:1px solid rgba(255,255,255,.08); position:sticky; top:0; z-index:100; }
-  .logo { display:flex; align-items:center; gap:10px; font-size:25px; font-weight:800; letter-spacing:1px; }
-  .logo img { width:48px; height:48px; object-fit:cover; border-radius:50%; }
-  .logo span { color:#7c5cff; }
-  nav a { color:#d9d9e3; text-decoration:none; font-size:15px; transition:.3s; }
-  nav a:hover { color:#8f75ff; }
-  .policy-hero { text-align:center; padding:70px 20px 35px; background:radial-gradient(circle at 20% 30%,rgba(124,92,255,.22),transparent 35%),radial-gradient(circle at 80% 60%,rgba(42,194,255,.13),transparent 35%); }
-  .policy-hero h1 { font-size:clamp(38px,6vw,60px); margin-bottom:8px; }
-  .policy-hero h1 span { background:linear-gradient(90deg,#8f75ff,#43c7ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-  .policy-wrap { max-width:900px; margin:35px auto 70px; padding:0 20px; }
-  .container { background:#11182c; border:1px solid #202942; border-radius:18px; padding:42px; }
-  .container > h1 { display:none; }
-  h2 { margin-top:34px; margin-bottom:10px; color:#fff; font-size:23px; }
-  p, li { color:#aeb4c5; font-size:16px; }
-  ul { padding-left:25px; margin-top:8px; }
-  .updated { color:#8f96a9; margin-bottom:28px; }
-  .contact { background:#0e1426; border:1px solid #242e48; padding:20px; border-radius:10px; margin-top:15px; }
-  a { color:#a99aff; }
-  footer { margin-top:45px; padding-top:22px; border-top:1px solid #20273a; text-align:center; color:#737b8f; font-size:14px; }
-  .back { display:inline-block; margin-top:20px; padding:11px 20px; border-radius:10px; background:#7257ff; color:white; text-decoration:none; font-weight:600; }
-  @media(max-width:650px){ nav{padding:16px 6%;}.container{padding:28px 20px;border-radius:14px}.policy-wrap{margin-top:20px}.logo{font-size:21px}.logo img{width:42px;height:42px} }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | GG Studio</title>
+  <meta name="description" content="Privacy Policy for games developed and published by GG Studio on iOS and Android.">
+  <link rel="icon" href="gg-studio-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=20261222a">
+  <style>
+    .policy-hero {
+      border-top: var(--nav-h) solid transparent; padding: 56px 7% 60px; text-align: center;
+      background: radial-gradient(circle at 22% 20%, rgba(232,32,42,.18), transparent 42%),
+                  radial-gradient(circle at 82% 75%, rgba(166,220,224,.10), transparent 42%);
+      background-origin: border-box;
+    }
+    .policy-hero h1 { font-size: clamp(38px, 5.5vw, 64px); font-weight: 800; letter-spacing: -1px; }
+    .policy-hero h1 span { color: var(--red); }
+    .policy-hero > p { color: var(--muted); font-size: 18px; margin: 16px 0 24px; }
+    .updated { display: inline-block; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px;
+               background: var(--card); color: var(--muted); font-size: 14px; }
+    .updated strong { color: var(--text); font-weight: 600; }
+
+    .policy-wrap { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 32px; align-items: start;
+                   max-width: 1150px; box-sizing: content-box; margin: auto; padding: 36px 7% 90px; }
+    .policy-toc { position: sticky; top: calc(var(--nav-h) + 24px); max-height: calc(100vh - var(--nav-h) - 48px); overflow: auto;
+                  background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 14px; }
+    .policy-toc summary { font-family: Sora, sans-serif; font-weight: 700; font-size: 15px; padding: 0 12px; cursor: pointer; }
+    .policy-toc ol { list-style: none; margin-top: 12px; }
+    .policy-toc li a { display: block; padding: 7px 12px; border-left: 2px solid transparent; color: var(--muted);
+                       font-size: 14px; line-height: 1.4; text-decoration: none; transition: color .2s; }
+    .policy-toc li a:hover { color: var(--text); }
+    .policy-toc li a[aria-current] { color: var(--text); border-color: var(--red); background: linear-gradient(90deg, rgba(232,32,42,.14), transparent); }
+
+    .policy { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 44px 48px; }
+    .policy p, .policy li { color: #b9b9c2; font-size: 16px; line-height: 1.7; }
+    .policy p + p, .policy ul + p { margin-top: 14px; }
+    .policy strong { color: var(--text); font-weight: 600; }
+    .policy h2 { font-size: 22px; margin: 36px 0 14px; padding-top: 36px; border-top: 1px solid var(--line);
+                 scroll-margin-top: calc(var(--nav-h) - 40px); }
+    .policy h2 span { color: var(--red2); }
+    .policy ul { padding-left: 22px; margin-top: 12px; }
+    .policy li { margin-bottom: 7px; }
+    .policy li::marker { color: var(--red); }
+    .policy p a, .policy li a { color: var(--red2); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .policy a:hover { color: #ff7a80; }
+    .policy-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+                      margin: 20px 0 28px; padding: 22px 24px; border-radius: 16px;
+                      background: linear-gradient(135deg, rgba(232,32,42,.16), rgba(232,32,42,.04)); border: 1px solid rgba(232,32,42,.35); }
+    .policy-contact span { display: block; color: var(--muted); font-size: 13px; }
+    .policy-contact strong { font-family: Sora, sans-serif; font-size: 19px; font-weight: 700; }
+    .policy .btn:hover { color: #fff; }
+    .policy-toc a:focus-visible, .policy-toc summary:focus-visible, .policy a:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+
+    @media (max-width: 900px) {
+      .policy-wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .policy-toc { position: static; max-height: none; padding: 18px 12px; }
+    }
+    @media (max-width: 560px) {
+      .policy-hero { padding: 36px 5% 40px; }
+      .policy-hero > p { font-size: 16px; }
+      .policy-wrap { padding: 20px 5% 60px; }
+      .policy { padding: 28px 20px; border-radius: 20px; }
+      .policy h2 { font-size: 20px; margin-top: 28px; padding-top: 28px; }
+      .policy ul { padding-left: 18px; }
+      .policy li a { font-size: 15px; }
+    }
+    @media print {
+      .nav, .policy-toc, .donate-fab, footer, .policy .btn { display: none !important; }
+      .policy-wrap { display: block; }
+      body, .policy { background: #fff; }
+      .policy *, .policy-hero * { color: #000 !important; }
+    }
+  </style>
 </head>
 <body>
-<nav><div class="logo"><img src="gg-studio-logo.png" alt="GG Studio Logo"><div>GG <span>Studio</span></div></div><a href="index.html">Back to Home</a></nav>
-<header class="policy-hero"><h1>Privacy <span>Policy</span></h1><p>How GG Studio handles information in our games.</p></header>
-<main class="policy-wrap"><div class="container">
 
-    <h1>Privacy Policy</h1>
+<nav class="nav">
+  <a class="brand" href="./">
+    <img src="gg-studio-logo.png" alt="GG Studio logo">
+    <span>GG <b>Studio</b></span>
+  </a>
+  <ul>
+    <li><a href="./#games">Games</a></li>
+    <li><a href="./#about">Studio</a></li>
+    <li><a href="./#contact" class="nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Contact</a></li>
+  </ul>
+</nav>
+<script src="nav.js?v=20261222a"></script>
 
-    <p class="updated">
-        <strong>Last Updated:</strong> November 5, 2026
-    </p>
+<header class="policy-hero">
+  <h1>Privacy <span>Policy</span></h1>
+  <p>How GG Studio handles information in our games.</p>
+  <div class="updated"><strong>Last Updated:</strong> November 5, 2026</div>
+</header>
 
+<main class="policy-wrap">
+  <details class="policy-toc" open>
+    <summary>On this page</summary>
+    <ol>
+        <li><a href="#information-we-collect">Information We Collect</a></li>
+        <li><a href="#information-stored-on-your-device">Information Stored on Your Device</a></li>
+        <li><a href="#analytics-and-notifications">Analytics and Notifications</a></li>
+        <li><a href="#advertising">Advertising</a></li>
+        <li><a href="#in-app-purchases">In-App Purchases</a></li>
+        <li><a href="#third-party-services">Third-Party Services</a></li>
+        <li><a href="#google-play-games-services">Google Play Games Services</a></li>
+        <li><a href="#data-retention">Data Retention</a></li>
+        <li><a href="#childrens-privacy">Children's Privacy</a></li>
+        <li><a href="#data-security">Data Security</a></li>
+        <li><a href="#your-privacy-choices-and-rights">Your Privacy Choices and Rights</a></li>
+        <li><a href="#changes-to-this-privacy-policy">Changes to This Privacy Policy</a></li>
+        <li><a href="#contact-us">Contact Us</a></li>
+    </ol>
+  </details>
+
+  <article class="policy">
     <p>
         This Privacy Policy explains how the games developed and published by
         <strong>GG Studio</strong> ("we", "our", or "us"), including
@@ -54,8 +129,7 @@
         We respect your privacy and are committed to protecting it.
     </p>
 
-
-    <h2>1. Information We Collect</h2>
+    <h2 id="information-we-collect"><span>1.</span> Information We Collect</h2>
 
     <p>
         We do not ask for, collect, or store personal information such as your
@@ -86,8 +160,7 @@
         settings, your consent choices, and the features you use.
     </p>
 
-
-    <h2>2. Information Stored on Your Device</h2>
+    <h2 id="information-stored-on-your-device"><span>2.</span> Information Stored on Your Device</h2>
 
     <p>
         Your game progress, settings, in-game currency, and any player name you
@@ -102,8 +175,7 @@
         built-in text-to-speech.
     </p>
 
-
-    <h2>3. Analytics and Notifications</h2>
+    <h2 id="analytics-and-notifications"><span>3.</span> Analytics and Notifications</h2>
 
     <p>
         We use <strong>Google Firebase Analytics</strong> to understand how our
@@ -119,8 +191,7 @@
         turn notifications off at any time in your device settings.
     </p>
 
-
-    <h2>4. Advertising</h2>
+    <h2 id="advertising"><span>4.</span> Advertising</h2>
 
     <p>
         Our games show advertisements through <strong>Unity Ads</strong> and,
@@ -150,8 +221,7 @@
         Purchasing an ad-removal option turns off non-rewarded ads.
     </p>
 
-
-    <h2>5. In-App Purchases</h2>
+    <h2 id="in-app-purchases"><span>5.</span> In-App Purchases</h2>
 
     <p>
         Our games may offer optional in-app purchases. Purchases are processed
@@ -167,8 +237,7 @@
         entitlements, and prevent fraud.
     </p>
 
-
-    <h2>6. Third-Party Services</h2>
+    <h2 id="third-party-services"><span>6.</span> Third-Party Services</h2>
 
     <p>
         The following services may be used by our games. They handle
@@ -188,8 +257,7 @@
         data brokers.
     </p>
 
-
-    <h2>7. Google Play Games Services</h2>
+    <h2 id="google-play-games-services"><span>7.</span> Google Play Games Services</h2>
 
     <p>
         Some of our Android games may use <strong>Google Play Games
@@ -200,8 +268,7 @@
         features.
     </p>
 
-
-    <h2>8. Data Retention</h2>
+    <h2 id="data-retention"><span>8.</span> Data Retention</h2>
 
     <p>
         Data saved on your device stays there until you delete the game.
@@ -210,8 +277,7 @@
         keeps event data for a limited time before it is deleted).
     </p>
 
-
-    <h2>9. Children's Privacy</h2>
+    <h2 id="childrens-privacy"><span>9.</span> Children's Privacy</h2>
 
     <p>
         We do not knowingly collect personal information from children.
@@ -226,8 +292,7 @@
         services as required by applicable laws and platform policies.
     </p>
 
-
-    <h2>10. Data Security</h2>
+    <h2 id="data-security"><span>10.</span> Data Security</h2>
 
     <p>
         We use reputable third-party services and take reasonable steps to
@@ -236,8 +301,7 @@
         cannot guarantee absolute security.
     </p>
 
-
-    <h2>11. Your Privacy Choices and Rights</h2>
+    <h2 id="your-privacy-choices-and-rights"><span>11.</span> Your Privacy Choices and Rights</h2>
 
     <p>
         Depending on your country or region, you may have rights regarding your
@@ -256,12 +320,11 @@
 
     <p>
         To request access to or deletion of data processed by our analytics or
-        advertising partners, contact us at the email below. Please mention the
+        advertising partners, contact us using the button below. Please mention the
         game's name and your device type so we can help.
     </p>
 
-
-    <h2>12. Changes to This Privacy Policy</h2>
+    <h2 id="changes-to-this-privacy-policy"><span>12.</span> Changes to This Privacy Policy</h2>
 
     <p>
         We may update this Privacy Policy from time to time to reflect changes
@@ -270,25 +333,76 @@
         "Last Updated" date.
     </p>
 
-
-    <h2>13. Contact Us</h2>
+    <h2 id="contact-us"><span>13.</span> Contact Us</h2>
 
     <p>
         If you have any questions, concerns, or requests regarding this
         Privacy Policy, you may contact us:
     </p>
 
-    <div class="contact">
-        <strong>Developer:</strong> GG Studio<br>
-        <strong>Email:</strong>
-        <a href="mailto:hr.ggstudios@gmail.com">hr.ggstudios@gmail.com</a><br>
+    <div class="policy-contact">
+        <div><span>Published by</span><strong>GG Studio</strong></div>
+        <a class="btn btn-red" href="mailto:hr.ggstudios@gmail.com?subject=Privacy%20request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Contact us</a>
     </div>
 
+    <a class="btn btn-ghost" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to GG Studio</a>
+  </article>
+</main>
 
-    <footer>
-        &copy; 2026 GG Studio. All rights reserved.
-    </footer>
+<footer>
+  <div class="foot">
+    <a class="brand" href="./">
+      <img src="gg-studio-logo.png" alt="">
+      <span>GG <b>Studio</b></span>
+    </a>
+    <div class="foot-links">
+      <a href="./#games">Games</a>
+      <a href="./#contact">Contact</a>
+      <a href="./#support" data-donate-only hidden>Support us</a>
+      <a href="privacy.html" aria-current="page">Privacy Policy</a>
+    </div>
+    <div class="social">
+      <a href="https://www.instagram.com/gg.studio11/" target="_blank" rel="noopener" aria-label="GG Studio on Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.facebook.com/gg.studio11" target="_blank" rel="noopener" aria-label="GG Studio on Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 11h8"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@gg.studio11" target="_blank" rel="noopener" aria-label="GG Studio on TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 3v12.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13 3c.5 2.8 2.5 4.6 5.5 4.8"/></svg>
+      </a>
+      <a href="https://whatsapp.com/channel/0029Vb6amxM2kNFhG5dQ492k" target="_blank" rel="noopener" aria-label="GG Studio WhatsApp channel" title="WhatsApp channel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
+</footer>
 
-<a class="back" href="index.html">Back to GG Studio</a></div></main>
+<script>
+  // Contents list: folded on small screens, and marks the section being read.
+  (function () {
+    var toc = document.querySelector(".policy-toc");
+    var heads = [].slice.call(document.querySelectorAll(".policy h2"));
+    var links = [].slice.call(toc.querySelectorAll("a"));
+    var small = window.matchMedia("(max-width: 900px)"), queued = false;
+    function fold() { toc.open = !small.matches; }
+    function mark() {
+      queued = false;
+      var line = window.innerHeight * 0.3, current = -1;
+      heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= line) current = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = heads.length - 1;
+      links.forEach(function (a, i) {
+        if (i === current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    }
+    fold(); mark();
+    small.addEventListener("change", fold);
+    window.addEventListener("scroll", function () {
+      if (!queued) { queued = true; requestAnimationFrame(mark); }
+    }, { passive: true });
+  })();
+</script>
+<script src="donate.js?v=20261221g"></script>
 </body>
 </html>
