@@ -147,8 +147,8 @@ section { padding: 100px 7%; }
 }
 .lead { font-size: 20px; color: var(--text); margin-bottom: 26px; }
 .facts { list-style: none; margin-bottom: 32px; }
-.facts li { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-.facts b { display: inline-block; width: 110px; color: var(--text); font-weight: 600; }
+.facts li { display: flow-root; padding: 12px 0 12px 114px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.facts b { float: left; width: 106px; margin-left: -114px; /* wrapped lines stay under the value, not the label */ color: var(--text); font-weight: 600; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .shots img { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
 .shots img:nth-child(2) { transform: translateY(-24px); }
