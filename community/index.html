@@ -33,7 +33,15 @@
     .post-label { padding: 3px 11px; border-radius: 999px; background: rgba(232,32,42,.14); color: var(--red2); font-size: 12px; font-weight: 600; }
     .post h3 { font-size: 20px; margin-bottom: 8px; overflow-wrap: anywhere; }
     .post p { color: #b9b9c2; white-space: pre-line; overflow-wrap: anywhere; }
-    .post a { display: inline-block; margin-top: 12px; color: var(--red2); font-weight: 600; font-size: 15px; text-underline-offset: 4px; }
+    .post > a { display: inline-block; margin-top: 12px; color: var(--red2); font-weight: 600; font-size: 15px; text-underline-offset: 4px; }
+    .post-pics { margin-top: 18px; }
+    .post-pics a { display: block; border-radius: 14px; overflow: hidden; background: #0e0e12; border: 1px solid var(--line); }
+    .post-pics img { width: 100%; max-height: 560px; object-fit: contain; transition: transform .3s; }
+    .post-pics.many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .post-pics.many img { aspect-ratio: 4 / 3; max-height: none; object-fit: cover; }
+    .post-pics.many a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+    .post-pics.many a:first-child:nth-last-child(odd) img { aspect-ratio: 16 / 9; }
+    .post-pics a:hover img { transform: scale(1.02); }
     .post-note { padding: 44px 26px; border: 1px dashed #34343e; border-radius: 22px; color: var(--muted); text-align: center; }
     #more { background: none; font-family: inherit; cursor: pointer; }
     #more[hidden] { display: none; }
@@ -166,7 +174,7 @@
   <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
 </footer>
 
-<script src="../community.js?v=20261225a"></script>
+<script src="../community.js?v=20261225b"></script>
 <script src="../donate.js?v=20261221g"></script>
 </body>
 </html>

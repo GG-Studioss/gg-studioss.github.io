@@ -24,6 +24,21 @@
     var date = new Date(+p[0], p[1] - 1, +p[2]);
     return isNaN(date) ? d : date.toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" });
   }
+  // Pictures live in the studio's Google Drive
+  function picture(id, i, total, title) {
+    var a = el("a"), img = el("img"), base = "https://lh3.googleusercontent.com/d/" + id;
+    a.href = base + "=w1600"; a.target = "_blank"; a.rel = "noopener";
+    img.alt = title + (total > 1 ? ", image " + (i + 1) + " of " + total : "");
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = function () { // second address for the same picture, then give up quietly
+      img.onerror = function () { a.remove(); };
+      img.src = "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200";
+    };
+    img.src = base + "=w1200";
+    a.appendChild(img);
+    return a;
+  }
   function showMore() {
     posts.slice(shown, shown + PAGE).forEach(function (p) {
       var card = el("article", "post"), meta = el("div", "post-meta"), time = el("time", "", niceDate(p.date));
@@ -33,6 +48,12 @@
       card.appendChild(meta);
       card.appendChild(el("h3", "", p.title));
       card.appendChild(el("p", "", p.text));
+      var ids = (p.images || []).filter(function (id) { return /^[\w-]+$/.test(id); });
+      if (ids.length) {
+        var pics = el("div", "post-pics" + (ids.length > 1 ? " many" : ""));
+        ids.forEach(function (id, i) { pics.appendChild(picture(id, i, ids.length, p.title)); });
+        card.appendChild(pics);
+      }
       if (/^https:\/\//.test(p.link)) {
         var a = el("a", "", "Read more");
         a.href = p.link; a.target = "_blank"; a.rel = "noopener";
