@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community | GG Studio</title>
+  <meta name="description" content="Join the GG Studio community: studio news, game updates and what we are working on next.">
+  <meta property="og:title" content="Join the GG Studio community">
+  <meta property="og:description" content="Studio news, game updates and what we are working on next.">
+  <meta property="og:image" content="https://gg-studioss.github.io/gg-studio-logo.png">
+  <link rel="icon" href="../gg-studio-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css?v=20261225a">
+  <style>
+    .com-hero {
+      border-top: var(--nav-h) solid transparent; padding: 56px 7% 60px; text-align: center;
+      background: radial-gradient(circle at 22% 20%, rgba(232,32,42,.18), transparent 42%),
+                  radial-gradient(circle at 82% 75%, rgba(166,220,224,.10), transparent 42%);
+      background-origin: border-box;
+    }
+    .com-hero h1 { font-size: clamp(38px, 5.5vw, 64px); font-weight: 800; letter-spacing: -1px; }
+    .com-hero h1 span { color: var(--red); }
+    .com-hero > p { max-width: 560px; margin: 16px auto 0; color: var(--muted); font-size: 18px; text-wrap: balance; }
+    .com-hero .btn { display: none; margin-top: 24px; }
+
+    .com { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: start; padding: 36px 7% 90px; }
+    .com h2 { font-size: 26px; }
+    .com-news > h2 { margin-bottom: 20px; }
+    .post { margin-bottom: 18px; padding: 28px 30px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+    .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--muted); font-size: 13px; }
+    .post-label { padding: 3px 11px; border-radius: 999px; background: rgba(232,32,42,.14); color: var(--red2); font-size: 12px; font-weight: 600; }
+    .post h3 { font-size: 20px; margin-bottom: 8px; overflow-wrap: anywhere; }
+    .post p { color: #b9b9c2; white-space: pre-line; overflow-wrap: anywhere; }
+    .post a { display: inline-block; margin-top: 12px; color: var(--red2); font-weight: 600; font-size: 15px; text-underline-offset: 4px; }
+    .post-note { padding: 44px 26px; border: 1px dashed #34343e; border-radius: 22px; color: var(--muted); text-align: center; }
+    #more { background: none; font-family: inherit; cursor: pointer; }
+    #more[hidden] { display: none; }
+
+    .join {
+      scroll-margin-top: calc(var(--nav-h) - 20px);
+      padding: 30px; border: 1px solid rgba(232,32,42,.35); border-radius: 26px;
+      background: linear-gradient(150deg, rgba(232,32,42,.13), transparent 45%), var(--card);
+    }
+    .join-intro { margin: 8px 0 22px; color: var(--muted); font-size: 15px; }
+    .join-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .join label { display: block; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+    .join input:not([type=checkbox]), .join select {
+      width: 100%; height: 46px; margin-top: 6px; padding: 0 14px; border: 1px solid #34343e; border-radius: 12px;
+      background: #0e0e12; color: var(--text); color-scheme: dark; font: 400 16px Inter, Arial, sans-serif;
+    }
+    .join input:hover, .join select:hover { border-color: #4a4a56; }
+    .join :focus-visible, #more:focus-visible, .post a:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+    .join .join-agree { display: flex; gap: 11px; align-items: flex-start; color: var(--muted); font-size: 13.5px; font-weight: 400; line-height: 1.5; }
+    .join-agree input { flex: none; width: 19px; height: 19px; margin-top: 1px; accent-color: var(--red); }
+    .join-agree a { color: var(--red2); }
+    .join .btn { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
+    .join .btn:disabled { opacity: .6; cursor: default; transform: none; }
+    #join-msg { color: var(--red2); font-size: 14px; }
+    #join-msg:not(:empty) { margin-top: 14px; }
+    .join-trap { position: absolute; left: -9999px; }
+    .join .join-done { padding: 26px 0; text-align: center; outline: none; }
+    .join-done svg { width: 58px; height: 58px; margin-bottom: 14px; color: var(--red2); }
+    .join-done p { margin-top: 10px; color: var(--muted); }
+
+    @media (min-width: 981px) and (min-height: 860px) { .join { position: sticky; top: calc(var(--nav-h) + var(--news-top) + 24px); } }
+    @media (max-width: 980px) {
+      .com { grid-template-columns: minmax(0, 1fr); }
+      .com-hero .btn { display: inline-flex; }
+      .join { width: 100%; max-width: 620px; margin: auto; }
+    }
+    @media (max-width: 560px) {
+      .com-hero { padding: 36px 5% 40px; }
+      .com-hero > p { font-size: 16px; }
+      .com { padding: 20px 5% 60px; }
+      .post { padding: 22px 20px; }
+      .join { padding: 24px 20px; }
+    }
+    @media (max-width: 350px) { .join-two { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+</head>
+<body>
+
+<script src="../news.js?v=20261225a"></script>
+<nav class="nav">
+  <a class="brand" href="../">
+    <img src="../gg-studio-logo.png" alt="GG Studio logo">
+    <span>GG <b>Studio</b></span>
+  </a>
+  <ul>
+    <li><a href="../#games">Games</a></li>
+    <li><a href="../#about">Studio</a></li>
+    <li><a href="./" aria-current="page">Community</a></li>
+    <li><a href="../#contact" class="nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Contact</a></li>
+  </ul>
+</nav>
+<script src="../nav.js?v=20261222a"></script>
+
+<header class="com-hero">
+  <h1>Our <span>Community</span></h1>
+  <p>Studio news, game updates and what we are working on next. Join in and be part of it.</p>
+  <a class="btn btn-red" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>Join the community</a>
+</header>
+
+<main class="com">
+  <div class="com-news">
+    <h2>Studio news</h2>
+    <div id="posts" aria-live="polite"><p class="post-note">Loading the latest news...</p></div>
+    <button class="btn btn-ghost" id="more" type="button" hidden>Show more</button>
+    <noscript><p class="post-note">Please turn on JavaScript to see the news and join.</p></noscript>
+  </div>
+
+  <section class="join" id="join" aria-labelledby="join-title">
+    <form id="join-form" method="post">
+      <h2 id="join-title">Join the community</h2>
+      <p class="join-intro">Free, and it takes less than a minute.</p>
+      <div class="join-two">
+        <label>First name<input name="first" autocomplete="given-name" maxlength="60" required></label>
+        <label>Last name<input name="last" autocomplete="family-name" maxlength="60" required></label>
+      </div>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <label>How did you hear about us?<select name="heard" required><option value="">Choose one</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>WhatsApp channel</option><option>YouTube</option><option>App Store</option><option>Patreon</option><option>Search engine</option><option>A friend</option><option>Other</option></select></label>
+      <label>Profession<input name="profession" autocomplete="organization-title" maxlength="80" placeholder="For example student, designer, teacher" required></label>
+      <div class="join-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="join-agree"><input type="checkbox" name="agree" value="yes" required><span>I am 13 or older, and I agree that GG Studio may save these details and email me its news, as described in the <a href="../privacy.html#community-sign-ups" target="_blank">Privacy Policy</a>.</span></label>
+      <button class="btn btn-red" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Join the community</span></button>
+      <p id="join-msg" role="alert"></p>
+    </form>
+    <div class="join-done" id="join-done" tabindex="-1" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+      <h2>Welcome, <span id="join-name"></span>!</h2>
+      <p>You are part of the GG Studio community now. Thank you for joining.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <a class="brand" href="../">
+      <img src="../gg-studio-logo.png" alt="">
+      <span>GG <b>Studio</b></span>
+    </a>
+    <div class="foot-links">
+      <a href="../#games">Games</a>
+      <a href="../#contact">Contact</a>
+      <a href="../#support" data-donate-only hidden>Support us</a>
+      <a href="./" aria-current="page">Community</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+    <div class="social">
+      <a href="https://www.instagram.com/gg.studio11/" target="_blank" rel="noopener" aria-label="GG Studio on Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.facebook.com/gg.studio11" target="_blank" rel="noopener" aria-label="GG Studio on Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 11h8"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@gg.studio11" target="_blank" rel="noopener" aria-label="GG Studio on TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 3v12.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13 3c.5 2.8 2.5 4.6 5.5 4.8"/></svg>
+      </a>
+      <a href="https://whatsapp.com/channel/0029Vb6amxM2kNFhG5dQ492k" target="_blank" rel="noopener" aria-label="GG Studio WhatsApp channel" title="WhatsApp channel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
+</footer>
+
+<script src="../community.js?v=20261225a"></script>
+<script src="../donate.js?v=20261221g"></script>
+</body>
+</html>

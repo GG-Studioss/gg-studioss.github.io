@@ -361,7 +361,7 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
   .nav ul { gap: 16px; }
   .nav ul .nav-cta { padding: 9px 14px; font-size: 14px; }
   .nav-cta svg { display: none; }
-  .nav ul li:nth-child(2) { display: none; }
+  .nav ul li:nth-child(2), .nav ul li:nth-child(3) { display: none; }
   section { padding: 70px 5%; }
   .hero { padding: 40px 5%; }
   .shots img:nth-child(2) { transform: none; }
@@ -383,3 +383,7 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
   .nav .brand span { font-size: 16px; }
   .nav ul { gap: 12px; }
 }
+
+/* Community: band on the home page */
+.community-band { padding-bottom: 0; }
+.community-band .support-copy h2 { font-size: 26px; margin-bottom: 6px; }

@@ -18,6 +18,7 @@
     { tag: "Play free", text: "Water Plant Illusion: 15-level demo in your browser", link: "waterplant/" },
     { tag: "Play free", text: "Cubic Odyssey: all 25 levels of Season 1 in your browser", link: "cubicodyssey/" },
     { tag: "Out now", text: "Police Pursuit: free on iPhone and iPad", link: "police-pursuit/" },
+    { tag: "Community", text: "Join the GG Studio community for news and updates", link: "community/" },
     { tag: "Coming 2028", text: "Water Plant Illusion: 150+ levels across 6 worlds", link: "waterplant/" },
     { tag: "Coming 2028", text: "Cubic Odyssey: 100 levels in 4 seasons", link: "cubicodyssey/" }
   ];
