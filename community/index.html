@@ -12,17 +12,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css?v=20261225a">
+  <link rel="stylesheet" href="../site.css?v=20261225b">
   <style>
     .com-hero {
-      border-top: var(--nav-h) solid transparent; padding: 56px 7% 60px; text-align: center;
-      background: radial-gradient(circle at 22% 20%, rgba(232,32,42,.18), transparent 42%),
-                  radial-gradient(circle at 82% 75%, rgba(166,220,224,.10), transparent 42%);
-      background-origin: border-box;
+      position: relative; isolation: isolate; overflow: hidden; text-align: center;
+      padding: calc(var(--nav-h) + 72px) 7% 84px; text-shadow: 0 2px 18px rgba(10,10,12,.9);
     }
+    /* Game clips and screenshots, one after the other behind the title, under a dark fade so the text stays easy to read */
+    .reel { position: absolute; inset: 0; z-index: -1; background: var(--bg); }
+    .reel::after {
+      content: ""; position: absolute; inset: 0 0 -1px;
+      background: linear-gradient(rgba(10,10,12,.8), transparent 34%, transparent 60%, var(--bg)),
+                  radial-gradient(ellipse var(--fade, 48%) 80% at 50% 58%, rgba(10,10,12,.58) 35%, transparent),
+                  radial-gradient(circle at 15% 30%, rgba(232,32,42,.22), transparent 45%),
+                  rgba(10,10,12,.42);
+    }
+    .reel > * { position: absolute; inset: 0; width: 100%; height: calc(100% - 2px); object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+    .reel > .on { opacity: 1; }
+    .reel-btn {
+      position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: rgba(10,10,12,.6); color: #d5d5dc; cursor: pointer;
+    }
+    .reel-btn:hover { color: #fff; border-color: var(--red); }
+    .reel-btn:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+    .reel-btn svg { width: 16px; height: 16px; }
     .com-hero h1 { font-size: clamp(38px, 5.5vw, 64px); font-weight: 800; letter-spacing: -1px; }
-    .com-hero h1 span { color: var(--red); }
-    .com-hero > p { max-width: 560px; margin: 16px auto 0; color: var(--muted); font-size: 18px; text-wrap: balance; }
+    .com-hero h1 span { color: var(--red2); }
+    .com-hero > p { max-width: 560px; margin: 16px auto 0; color: #d5d5dc; font-size: 18px; text-wrap: balance; }
     .com-hero .btn { display: none; margin-top: 24px; }
 
     .com { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: start; padding: 36px 7% 90px; }
@@ -76,10 +92,12 @@
     @media (max-width: 980px) {
       .com { grid-template-columns: minmax(0, 1fr); }
       .com-hero .btn { display: inline-flex; }
+      .reel { --fade: 80%; }
       .join { width: 100%; max-width: 620px; margin: auto; }
     }
     @media (max-width: 560px) {
-      .com-hero { padding: 36px 5% 40px; }
+      .com-hero { padding: calc(var(--nav-h) + 40px) 5% 64px; }
+      .reel-btn { right: 12px; bottom: 12px; }
       .com-hero > p { font-size: 16px; }
       .com { padding: 20px 5% 60px; }
       .post { padding: 22px 20px; }
@@ -108,8 +126,54 @@
 <header class="com-hero">
   <h1>Our <span>Community</span></h1>
   <p>Studio news, game updates and what we are working on next. Join in and be part of it.</p>
-  <a class="btn btn-red" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>Join the community</a>
+  <a class="btn btn-red btn-join" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>Join the community</a>
+
+  <div class="reel" aria-hidden="true">
+    <video class="on" data-clip="reel/cubic-odyssey" poster="reel/cubic-odyssey.jpg" muted playsinline preload="none"></video>
+    <img src="reel/police-2.jpg" alt="">
+    <video data-clip="reel/water-plant" poster="reel/water-plant.jpg" muted playsinline preload="none"></video>
+    <img src="reel/memory-1.jpg" alt="">
+    <img src="reel/police-3.jpg" alt="">
+  </div>
+  <button class="reel-btn" type="button" hidden></button>
 </header>
+<script>
+  (function () {
+    var reel = document.querySelector(".reel"), slides = [].slice.call(reel.children), btn = document.querySelector(".reel-btn");
+    var now = 0, timer, inView = true;
+    var stopped = matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData);
+    var size = matchMedia("(max-width: 700px)").matches ? "-small.mp4" : ".mp4"; // phones get lighter clips
+    slides.forEach(function (s) { if (s.play) { s.src = s.getAttribute("data-clip") + size; s.muted = true; s.currentTime = 0.1; } });
+    function show(i) {
+      var old = slides[now];
+      now = i;
+      slides.forEach(function (s, n) { s.classList.toggle("on", n === i); });
+      if (old.pause && old !== slides[i]) setTimeout(function () { if (old !== slides[now]) old.pause(); }, 1300); // after the fade
+      var s = slides[i], after = slides[(i + 1) % slides.length];
+      if (s.play) {
+        s.currentTime = 0.1; // the very first frame is a little dull
+        play(s);
+      }
+      if (after.play) after.preload = "auto"; // have the next clip ready
+      next();
+    }
+    function play(s) { var p = s.play(); if (p) p.catch(function () {}); } // if a clip may not play, its still picture shows
+    function next() {
+      clearTimeout(timer);
+      timer = setTimeout(function () { show((now + 1) % slides.length); }, slides[now].play ? 6500 : 4500);
+    }
+    function update() {
+      if (inView && !stopped) { if (slides[now].play) play(slides[now]); next(); }
+      else { clearTimeout(timer); slides.forEach(function (s) { if (s.pause) s.pause(); }); }
+      btn.setAttribute("aria-label", stopped ? "Play background" : "Pause background");
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (stopped ? "M8 5l11 7-11 7z" : "M9 5v14M15 5v14") + '"/></svg>';
+    }
+    btn.onclick = function () { stopped = !stopped; update(); };
+    btn.hidden = false;
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; update(); }).observe(reel);
+    update();
+  })();
+</script>
 
 <main class="com">
   <div class="com-news">
@@ -132,7 +196,7 @@
       <label>Profession<input name="profession" autocomplete="organization-title" maxlength="80" placeholder="For example student, designer, teacher" required></label>
       <div class="join-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="join-agree"><input type="checkbox" name="agree" value="yes" required><span>I am 13 or older, and I agree that GG Studio may save these details and email me its news, as described in the <a href="../privacy.html#community-sign-ups" target="_blank">Privacy Policy</a>.</span></label>
-      <button class="btn btn-red" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Join the community</span></button>
+      <button class="btn btn-red btn-join" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Join the community</span></button>
       <p id="join-msg" role="alert"></p>
     </form>
     <div class="join-done" id="join-done" tabindex="-1" hidden>
