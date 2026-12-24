@@ -265,6 +265,31 @@ section { padding: 100px 7%; }
 }
 .contact-box h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 12px; }
 .contact-box p { color: var(--muted); margin-bottom: 28px; }
+.contact-form { max-width: 720px; margin: auto; text-align: left; }
+.contact-form[hidden], .contact-done[hidden] { display: none; }
+.contact-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.contact-form label { display: block; margin-bottom: 18px; font-size: 14px; font-weight: 600; }
+.contact-form input, .contact-form textarea {
+  display: block; width: 100%; height: 48px; margin-top: 7px; padding: 0 14px; border: 1px solid #34343e; border-radius: 12px;
+  background: #0e0e12; color: var(--text); color-scheme: dark; font: 400 16px Inter, Arial, sans-serif;
+}
+.contact-form textarea { height: auto; min-height: 150px; padding: 12px 14px; line-height: 1.55; resize: vertical; }
+.contact-form input:hover, .contact-form textarea:hover { border-color: #4a4a56; }
+.contact-form :focus-visible, .contact-done .btn:focus-visible { outline: 2px solid var(--red2); outline-offset: 2px; }
+.contact-form .btn, .contact-done .btn { font-family: inherit; cursor: pointer; }
+.contact-form .btn { width: 100%; padding: 15px; border: 0; font-size: 16px; }
+.contact-form .btn:disabled { opacity: .6; cursor: default; transform: none; }
+.contact-done .btn { background: none; }
+.contact-form p { margin: 14px 0 0; font-size: 14px; text-align: center; }
+.contact-form .contact-msg { color: var(--red2); }
+.contact-form .contact-msg:empty { display: none; }
+.contact-form p a { color: var(--red2); }
+.contact-form .contact-trap { position: absolute; left: -9999px; }
+.contact-done { outline: none; }
+.contact-done svg { width: 60px; height: 60px; margin-bottom: 12px; color: var(--red2); }
+.contact-done h3 { font-size: 24px; margin-bottom: 8px; }
+.contact-done b { color: var(--text); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .contact-two { grid-template-columns: minmax(0, 1fr); } }
 
 /* SUPPORT (donations) */
 .support { padding-bottom: 0; }

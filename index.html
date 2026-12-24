@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261225b">
+  <link rel="stylesheet" href="site.css?v=20261225c">
 </head>
 <body>
 
@@ -99,7 +99,7 @@
   </div>
 </section>
 
-<section class="games">
+<section class="games" id="all-games">
   <div class="section-head">
     <div class="eyebrow">Our games</div>
     <h2>Made by GG Studio</h2>
@@ -222,7 +222,25 @@
   <div class="contact-box">
     <h2>Get in touch</h2>
     <p>Questions about our games, press, or working together? We would love to hear from you.</p>
-    <a href="mailto:hr.ggstudios@gmail.com" class="btn btn-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Contact us</a>
+    <form class="contact-form" id="contact-form" method="post">
+      <input type="hidden" name="form" value="contact">
+      <div class="contact-two">
+        <label>Your email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+        <label>Subject<input name="subject" maxlength="120" required></label>
+      </div>
+      <label>Message<textarea name="message" rows="6" maxlength="4000" required></textarea></label>
+      <div class="contact-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-red" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg><span>Send message</span></button>
+      <p class="contact-msg" id="contact-msg" role="alert"></p>
+      <p class="contact-note">We use your email only to answer you. See our <a href="privacy.html#contact-us">Privacy Policy</a>.</p>
+      <noscript><p class="contact-note">This form needs JavaScript. You can also <a href="mailto:hr.ggstudios@gmail.com">write from your email app</a>.</p></noscript>
+    </form>
+    <div class="contact-done" id="contact-done" tabindex="-1" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+      <h3>Message sent</h3>
+      <p>Thank you for writing to us. We will reply to <b id="contact-to"></b>.</p>
+      <button class="btn btn-ghost" id="contact-again" type="button">Send another message</button>
+    </div>
   </div>
 </section>
 
@@ -233,11 +251,8 @@
       <span>GG <b>Studio</b></span>
     </a>
     <div class="foot-links">
-      <a href="#games">Games</a>
-      <a href="waterplant/">Water Plant Illusion</a>
-      <a href="cubicodyssey/">Cubic Odyssey</a>
-      <a href="memory-snap/">Memory Snap</a>
-      <a href="police-pursuit/">Police Pursuit</a>
+      <a href="#all-games">Games</a>
+      <a href="#contact">Contact</a>
       <a href="#support" data-donate-only hidden>Support us</a>
       <a href="community/">Community</a>
       <a href="privacy.html">Privacy Policy</a>
@@ -305,6 +320,7 @@
     restart();
   })();
 </script>
+<script src="contact.js?v=20261225a"></script>
 <script src="donate.js?v=20261221g"></script>
 
 </body>
