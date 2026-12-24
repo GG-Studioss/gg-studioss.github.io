@@ -8,10 +8,11 @@
   --red: #e8202a;
   --red2: #ff4a52;
   --nav-h: 80px;
+  --news-top: 0px; /* room the news bar takes above the sticky header */
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 40px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(40px + var(--news-top)); }
 body {
   font-family: Inter, Arial, Helvetica, sans-serif;
   background: var(--bg);
@@ -25,7 +26,7 @@ h1, h2, h3 { font-family: Sora, Inter, Arial, sans-serif; line-height: 1.15; }
 
 /* NAV: see-through over the hero at the top of the page, dark glass once scrolled (nav.js) */
 .nav {
-  position: sticky; top: 0; z-index: 50; height: var(--nav-h); margin-bottom: calc(var(--nav-h) * -1);
+  position: sticky; top: var(--news-top); z-index: 50; height: var(--nav-h); margin-bottom: calc(var(--nav-h) * -1);
   display: flex; justify-content: space-between; align-items: center; padding: 0 7%;
 }
 /* The glass is its own layer, so it can fade in and out */
@@ -73,6 +74,53 @@ h1, h2, h3 { font-family: Sora, Inter, Arial, sans-serif; line-height: 1.15; }
 .nav-cta svg { width: 17px; height: 17px; flex: none; }
 .nav a:focus-visible { outline: 2px solid var(--red2); outline-offset: 4px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { .nav::before, .nav::after, .nav a, .nav a::after { transition: none !important; } }
+
+/* NEWS BAR (news.js): stays above the header; on phones it scrolls away to save space */
+.has-news { --news-top: 40px; }
+.news {
+  position: sticky; top: 0; z-index: 51; height: 40px; display: flex; align-items: center; padding: 0 7%;
+  background: linear-gradient(90deg, #3a0c11, #1a0a0d 45%, #121216); border-bottom: 1px solid rgba(232,32,42,.28); font-size: 13.5px;
+}
+.news-label {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; margin-right: 6px; padding: 3px 11px; border-radius: 999px;
+  background: var(--red); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+}
+.news-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: news-dot 1.8s ease-in-out infinite; }
+.news-view {
+  flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+.news-track { display: flex; width: max-content; min-width: 200%; animation: news-move 60s linear infinite; }
+.news-track ul { list-style: none; flex: 1 0 auto; display: flex; justify-content: space-around; }
+.news-track li { display: flex; align-items: center; white-space: nowrap; }
+.news-track li::after { content: ""; width: 4px; height: 4px; margin: 0 22px; border-radius: 50%; background: rgba(255,255,255,.28); }
+.news-track a { color: #d6d6dc; line-height: 39px; text-decoration: none; transition: color .2s; }
+.news-track a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.news-track b { margin-right: 4px; color: var(--red2); font-weight: 600; }
+.news-view:hover .news-track, .news-view:focus-within .news-track, .news.is-paused .news-track { animation-play-state: paused; }
+.news-btn {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px;
+  background: none; color: var(--muted); cursor: pointer; transition: .2s;
+}
+.news-btn:hover { background: rgba(255,255,255,.09); color: #fff; }
+.news-btn svg { width: 15px; height: 15px; }
+.news a:focus-visible, .news-btn:focus-visible { outline: 2px solid var(--red2); outline-offset: -2px; border-radius: 6px; }
+@keyframes news-move { to { transform: translateX(-50%); } }
+@keyframes news-dot { 50% { opacity: .3; } }
+@media (max-width: 560px) {
+  .has-news { --news-top: 0px; }
+  .news { position: relative; height: 38px; padding: 0 5%; font-size: 13px; }
+  .news-track a { line-height: 37px; }
+}
+/* No movement for people who ask for less: the list can be swiped or scrolled instead */
+@media (prefers-reduced-motion: reduce) {
+  .news-track, .news-label::before { animation: none; }
+  .news-track { min-width: 100%; }
+  .news-track ul[aria-hidden], .news-pause { display: none; }
+  .news-view { overflow-x: auto; scrollbar-width: none; }
+}
+@media print { .news { display: none; } }
 
 /* BUTTONS */
 .buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }

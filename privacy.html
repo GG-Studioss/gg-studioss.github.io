@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261224a">
+  <link rel="stylesheet" href="site.css?v=20261224b">
   <style>
     .policy-hero {
       border-top: var(--nav-h) solid transparent; padding: 56px 7% 60px; text-align: center;
@@ -26,7 +26,7 @@
 
     .policy-wrap { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 32px; align-items: start;
                    max-width: 1150px; box-sizing: content-box; margin: auto; padding: 36px 7% 90px; }
-    .policy-toc { position: sticky; top: calc(var(--nav-h) + 24px); max-height: calc(100vh - var(--nav-h) - 48px); overflow: auto;
+    .policy-toc { position: sticky; top: calc(var(--nav-h) + var(--news-top) + 24px); max-height: calc(100vh - var(--nav-h) - var(--news-top) - 48px); overflow: auto;
                   background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 14px; }
     .policy-toc summary { font-family: Sora, sans-serif; font-weight: 700; font-size: 15px; padding: 0 12px; cursor: pointer; }
     .policy-toc ol { list-style: none; margin-top: 12px; }
@@ -78,6 +78,7 @@
 </head>
 <body>
 
+<script src="news.js?v=20261224a"></script>
 <nav class="nav">
   <a class="brand" href="./">
     <img src="gg-studio-logo.png" alt="GG Studio logo">
