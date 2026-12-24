@@ -1,4 +1,4 @@
-/* GG Studio community page: shows the posts from the studio's Google Sheet and sends the join form to it.
+/* GG Studio community page: shows the posts from the studio's Google Sheet, and sends reactions and the join form to it.
  * API is the address of the "Website" web app (Code.gs in the Sheet), ending in /exec.
  */
 (function () {
@@ -39,6 +39,129 @@
     a.appendChild(img);
     return a;
   }
+  /* ---------- Reactions ---------- */
+  // Same names as REACTIONS in Code.gs
+  var REACTIONS = [
+    { key: "like", name: "Like", icon: "\uD83D\uDC4D" }, { key: "celebrate", name: "Celebrate", icon: "\uD83D\uDC4F" },
+    { key: "love", name: "Love", icon: "\u2764\uFE0F" }, { key: "fire", name: "Fire", icon: "\uD83D\uDD25" },
+    { key: "funny", name: "Funny", icon: "\uD83D\uDE04" }
+  ];
+  // { id: random code, posts: { postId: "like" } }, kept in this browser so a visitor has one reaction per post
+  var mine = {};
+  try { mine = JSON.parse(localStorage.getItem("gg-reactions")) || {}; } catch (e) {}
+  mine.posts = mine.posts || {};
+  function visitor() {
+    if (!mine.id) mine.id = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    return mine.id;
+  }
+  function remember() { try { localStorage.setItem("gg-reactions", JSON.stringify(mine)); } catch (e) {} }
+
+  function reactionBar(post) {
+    var bar = el("div", "react"), pick = el("div", "react-pick"), btn = el("button", "react-btn"), sum = el("span", "react-sum"), err = el("span", "react-err");
+    var icon = el("span", "react-icon"), word = el("span");
+    var counts = Object.assign({}, post.reactions), saved = mine.posts[post.id] || "", now = saved, busy = false, timer;
+    if (saved && !counts[saved]) counts[saved] = 1;
+    btn.type = "button";
+    btn.setAttribute("aria-haspopup", "true");
+    btn.appendChild(icon); btn.appendChild(word);
+    pick.setAttribute("role", "group");
+    pick.setAttribute("aria-label", "Choose a reaction");
+    err.setAttribute("role", "alert");
+
+    function find(key) { return REACTIONS.filter(function (r) { return r.key === key; })[0]; }
+    function open(yes) {
+      clearTimeout(timer);
+      bar.classList.toggle("open", yes);
+      btn.setAttribute("aria-expanded", yes);
+    }
+    function draw() {
+      var r = find(now);
+      icon.textContent = (r || REACTIONS[0]).icon;
+      word.textContent = (r || REACTIONS[0]).name;
+      btn.classList.toggle("on", !!r);
+      btn.setAttribute("aria-label", r ? "You reacted: " + r.name + ". Change your reaction" : "React to this post");
+      [].forEach.call(pick.children, function (b, i) { b.setAttribute("aria-pressed", REACTIONS[i].key === now); });
+      var used = REACTIONS.filter(function (x) { return counts[x.key] > 0; }).sort(function (a, b) { return counts[b.key] - counts[a.key]; });
+      var total = used.reduce(function (n, x) { return n + counts[x.key]; }, 0);
+      sum.textContent = "";
+      if (!total) { sum.textContent = "Be the first to react"; sum.removeAttribute("title"); return; }
+      var icons = el("span", "react-icons");
+      icons.setAttribute("aria-hidden", "true");
+      used.slice(0, 3).forEach(function (x) { icons.appendChild(el("i", "", x.icon)); });
+      sum.appendChild(icons);
+      sum.appendChild(el("span", "", total + (total === 1 ? " reaction" : " reactions")));
+      sum.title = used.map(function (x) { return x.name + " " + counts[x.key]; }).join(", ");
+    }
+    function choose(key) {
+      key = key === now ? "" : key; // the same one again takes it back
+      if (now) counts[now]--;
+      if (key) counts[key] = (counts[key] || 0) + 1;
+      now = key;
+      err.textContent = "";
+      open(false);
+      draw();
+      send();
+    }
+    // Shows the choice at once and saves it behind the scenes, one request at a time
+    function send() {
+      if (busy || now === saved) return;
+      busy = true;
+      var sent = now;
+      fetch(API, { method: "POST", body: new URLSearchParams({ form: "react", post: post.id, visitor: visitor(), reaction: sent }) })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data.ok) throw new Error(data.error);
+          busy = false;
+          saved = sent;
+          if (sent) mine.posts[post.id] = sent; else delete mine.posts[post.id];
+          remember();
+          if (now === saved) { counts = data.reactions; draw(); } else send();
+        })
+        .catch(function () {
+          busy = false;
+          if (now) counts[now]--;
+          if (saved) counts[saved] = (counts[saved] || 0) + 1;
+          now = saved;
+          draw();
+          err.textContent = "Your reaction was not saved. Please try again.";
+        });
+    }
+
+    REACTIONS.forEach(function (r) {
+      var b = el("button");
+      b.type = "button";
+      b.setAttribute("aria-label", r.name);
+      b.appendChild(el("span", "react-emoji", r.icon));
+      b.appendChild(el("span", "react-name", r.name));
+      b.addEventListener("click", function () { choose(r.key); if (document.activeElement === b) btn.focus(); });
+      pick.appendChild(b);
+    });
+    // Mouse: hover shows the choices, a click likes or takes it back. Touch and keyboard: the button opens the choices.
+    var mouse = false, wrap = el("div", "react-wrap");
+    wrap.addEventListener("pointerenter", function (e) {
+      mouse = e.pointerType === "mouse";
+      if (mouse) { clearTimeout(timer); timer = setTimeout(open, 180, true); }
+    });
+    wrap.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse") { mouse = false; clearTimeout(timer); timer = setTimeout(open, 300, false); }
+    });
+    btn.addEventListener("click", function (e) {
+      if (mouse && e.detail) return choose(now || "like");
+      open(!bar.classList.contains("open"));
+    });
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && bar.classList.contains("open")) { open(false); btn.focus(); }
+    });
+    document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) open(false); });
+    wrap.addEventListener("focusout", function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) open(false); });
+
+    open(false);
+    draw();
+    wrap.appendChild(btn); wrap.appendChild(pick);
+    bar.appendChild(wrap); bar.appendChild(sum); bar.appendChild(err);
+    return bar;
+  }
+
   function showMore() {
     posts.slice(shown, shown + PAGE).forEach(function (p) {
       var card = el("article", "post"), meta = el("div", "post-meta"), time = el("time", "", niceDate(p.date));
@@ -60,6 +183,7 @@
         a.setAttribute("aria-label", "Read more: " + p.title);
         card.appendChild(a);
       }
+      if (p.id) card.appendChild(reactionBar(p));
       box.appendChild(card);
     });
     shown += PAGE;
