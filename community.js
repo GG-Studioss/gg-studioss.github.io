@@ -186,6 +186,35 @@
     return bar;
   }
 
+  // The video's picture with a play button. The YouTube player only loads after a click, which keeps the page fast
+  function video(url, title) {
+    var m = /^https:\/\/(?:youtu\.be|www\.youtube\.com\/(shorts))\/([\w-]{11})$/.exec(url || "");
+    if (!m) return null;
+    var frame = el("div", "post-video" + (m[1] ? " short" : "")), btn = el("button"), img = el("img"), out = el("a", "", "Watch on YouTube");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Play video: " + title);
+    img.src = "https://i.ytimg.com/vi/" + m[2] + "/hqdefault.jpg";
+    img.alt = ""; img.loading = "lazy";
+    btn.appendChild(img);
+    btn.appendChild(el("span"));
+    btn.addEventListener("click", function () {
+      var player = el("iframe");
+      player.src = "https://www.youtube-nocookie.com/embed/" + m[2] + "?autoplay=1&rel=0&playsinline=1";
+      player.title = title;
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin"; // YouTube refuses to play without it
+      frame.replaceChild(player, btn);
+      player.focus();
+    });
+    frame.appendChild(btn);
+    out.href = url; out.target = "_blank"; out.rel = "noopener";
+    out.setAttribute("aria-label", "Watch on YouTube: " + title);
+    var both = document.createDocumentFragment();
+    both.appendChild(frame); both.appendChild(out);
+    return both;
+  }
+
   function showMore() {
     posts.slice(shown, shown + PAGE).forEach(function (p) {
       var card = el("article", "post"), meta = el("div", "post-meta"), time = el("time", "", niceDate(p.date));
@@ -195,6 +224,8 @@
       card.appendChild(meta);
       card.appendChild(el("h3", "", p.title));
       card.appendChild(el("p", "", p.text));
+      var clip = video(p.video, p.title);
+      if (clip) card.appendChild(clip);
       var ids = (p.images || []).filter(function (id) { return /^[\w-]+$/.test(id); });
       if (ids.length) {
         var pics = el("div", "post-pics" + (ids.length > 1 ? " many" : ""));

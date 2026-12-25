@@ -49,7 +49,15 @@
     .post-label { padding: 3px 11px; border-radius: 999px; background: rgba(232,32,42,.14); color: var(--red2); font-size: 12px; font-weight: 600; }
     .post h3 { font-size: 20px; margin-bottom: 8px; overflow-wrap: anywhere; }
     .post p { color: #b9b9c2; white-space: pre-line; overflow-wrap: anywhere; }
-    .post > a { display: inline-block; margin-top: 12px; color: var(--red2); font-weight: 600; font-size: 15px; text-underline-offset: 4px; }
+    .post > a { display: inline-block; margin: 12px 20px 0 0; color: var(--red2); font-weight: 600; font-size: 15px; text-underline-offset: 4px; }
+    .post-video { position: relative; margin-top: 18px; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #000; }
+    .post-video.short { max-width: 320px; margin-inline: auto; aspect-ratio: 9 / 16; }
+    .post-video button, .post-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+    .post-video img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+    .post-video button:hover img { transform: scale(1.02); }
+    .post-video span { position: absolute; inset: 0; margin: auto; width: 74px; height: 52px; border-radius: 15px; background: var(--red); box-shadow: 0 8px 26px rgba(0,0,0,.5); }
+    .post-video span::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 22px; translate: 2px 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    .post-video button:focus-visible { outline: 3px solid var(--red2); outline-offset: -3px; }
     .post-pics { margin-top: 18px; }
     .post-pics a { display: block; border-radius: 14px; overflow: hidden; background: #0e0e12; border: 1px solid var(--line); }
     .post-pics img { width: 100%; max-height: 560px; object-fit: contain; transition: transform .3s; }
@@ -311,7 +319,7 @@
   <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
 </footer>
 
-<script src="../community.js?v=20261226d"></script>
+<script src="../community.js?v=20261226e"></script>
 <script src="../donate.js?v=20261221g"></script>
 </body>
 </html>
