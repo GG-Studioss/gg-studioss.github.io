@@ -113,6 +113,8 @@
     .join-done svg { width: 58px; height: 58px; margin-bottom: 14px; color: var(--red2); }
     .join-done p { margin-top: 10px; color: var(--muted); }
     #studio-news { scroll-margin-top: var(--nav-h); }
+    .join-done .join-since { display: inline-block; margin-top: 18px; padding: 7px 16px; border: 1px solid rgba(232,32,42,.4); border-radius: 999px; background: rgba(232,32,42,.12); color: var(--text); font-size: 14px; font-weight: 600; }
+    .join-done .join-since[hidden] { display: none; }
     .join-done h2 { overflow-wrap: anywhere; }
     .join .join-switch { margin-top: 16px; color: var(--muted); font-size: 13.5px; text-align: center; }
     .join-switch button { padding: 4px; border: 0; background: none; color: var(--red2); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -234,7 +236,8 @@
     <div class="join-done for-members" id="join-done" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
       <h2 id="join-hello">Welcome!</h2>
-      <p>You are part of the GG Studio community. Thank you for joining.</p>
+      <p id="join-text"></p>
+      <p class="join-since" id="join-since" hidden></p>
       <p class="join-switch">Not you? <button id="join-again" type="button">Show the form</button></p>
     </div>
   </section>
@@ -274,7 +277,7 @@
   <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
 </footer>
 
-<script src="../community.js?v=20261226a"></script>
+<script src="../community.js?v=20261226b"></script>
 <script src="../donate.js?v=20261221g"></script>
 </body>
 </html>

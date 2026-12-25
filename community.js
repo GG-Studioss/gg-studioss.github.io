@@ -210,17 +210,28 @@
   };
   var FAILED = "Something went wrong and you have not been added yet. Please try again.";
 
-  // The browser remembers the first name, so members are not asked to join again
+  // The browser remembers the first name and joining date, so members are not asked to join again
   var page = document.documentElement.classList, done = document.getElementById("join-done");
-  function member(name, isNew) {
-    document.getElementById("join-hello").textContent = "Welcome" + (isNew ? "" : " back") + (name ? ", " + name : "") + "!";
+  function member(name, since, joined) { // joined: "new" or "already" right after sending the form
+    var date = document.getElementById("join-since");
+    document.getElementById("join-hello").textContent = "Welcome" + (joined === "new" ? "" : " back") + (name ? ", " + name : "") + "!";
+    document.getElementById("join-text").textContent = joined === "already" ? "You are already a member of the GG Studio community."
+      : "You are part of the GG Studio community. Thank you for joining.";
+    date.hidden = !/^\d{4}-\d\d-\d\d$/.test(since);
+    date.textContent = date.hidden ? "" : "Member since " + niceDate(since);
     page.add("is-member");
-    try { localStorage.setItem("gg-member", name); } catch (e) {}
+    try {
+      localStorage.setItem("gg-member", name);
+      localStorage.setItem("gg-member-since", since);
+    } catch (e) {}
   }
-  if (page.contains("is-member")) member(localStorage.getItem("gg-member"));
-  document.getElementById("join-already").addEventListener("click", function () { member(""); done.focus(); });
+  if (page.contains("is-member")) member(localStorage.getItem("gg-member"), localStorage.getItem("gg-member-since") || "");
+  document.getElementById("join-already").addEventListener("click", function () { member("", ""); done.focus(); });
   document.getElementById("join-again").addEventListener("click", function () {
-    try { localStorage.removeItem("gg-member"); } catch (e) {}
+    try {
+      localStorage.removeItem("gg-member");
+      localStorage.removeItem("gg-member-since");
+    } catch (e) {}
     page.remove("is-member");
     form.elements.first.focus();
   });
@@ -243,7 +254,7 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (!data.ok) return fail(ERRORS[data.error] || FAILED);
-        member(form.elements.first.value.trim(), true);
+        member(form.elements.first.value.trim(), data.since || "", data.already ? "already" : "new");
         form.reset();
         ready();
         done.focus();
