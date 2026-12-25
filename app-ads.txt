@@ -5,6 +5,9 @@
 # Owner
 OWNERDOMAIN=gg-studioss.github.io
 
+# Google AdMob (direct)
+google.com, pub-8501640348174665, DIRECT, f08c47fec0942fa0
+
 # Unity Ads (direct)
 unity.com, 3075584, DIRECT, 96cabb5fbdde37a7
 
