@@ -46,21 +46,39 @@
     { key: "love", name: "Love", icon: "\u2764\uFE0F" }, { key: "fire", name: "Fire", icon: "\uD83D\uDD25" },
     { key: "funny", name: "Funny", icon: "\uD83D\uDE04" }
   ];
-  // { id: random code, posts: { postId: "like" } }, kept in this browser so a visitor has one reaction per post
+  // Only members can react. The browser keeps { posts: { postId: "like" } } to show the member's own choice.
+  // "id" is a random code from before reactions were for members only; Code.gs swaps it for the member code.
   var mine = {};
   try { mine = JSON.parse(localStorage.getItem("gg-reactions")) || {}; } catch (e) {}
   mine.posts = mine.posts || {};
-  function visitor() {
-    if (!mine.id) mine.id = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
-    return mine.id;
-  }
+  var bars = []; // one function per post on the page, to show the member's reactions after signing in
+  var memberCode = "";
+  try { memberCode = localStorage.getItem("gg-member-code") || ""; } catch (e) {}
   function remember() { try { localStorage.setItem("gg-reactions", JSON.stringify(mine)); } catch (e) {} }
 
   function reactionBar(post) {
     var bar = el("div", "react"), pick = el("div", "react-pick"), btn = el("button", "react-btn"), sum = el("span", "react-sum"), err = el("span", "react-err");
     var icon = el("span", "react-icon"), word = el("span");
     var counts = Object.assign({}, post.reactions), saved = mine.posts[post.id] || "", now = saved, busy = false, timer;
+    var gate = el("div", "react-gate"), join = el("a", "", "Join for free");
     if (saved && !counts[saved]) counts[saved] = 1;
+    bars.push(function () {
+      now = saved = mine.posts[post.id] || "";
+      if (saved && !counts[saved]) counts[saved] = 1;
+      askJoin(false);
+      draw();
+    });
+    // Shown instead of the choices when the visitor is not a member yet
+    function askJoin(yes) {
+      gate.textContent = "";
+      gate.hidden = !yes;
+      if (!yes) return;
+      open(false);
+      gate.appendChild(el("b", "", page.contains("is-member") ? "Confirm your email once to react" : "Only members can react"));
+      if (!page.contains("is-member")) gate.appendChild(join);
+      gate.appendChild(emailForm(page.contains("is-member") ? "" : "Already a member?", function () { btn.focus(); open(true); }));
+    }
+    join.href = "#join";
     btn.type = "button";
     btn.setAttribute("aria-haspopup", "true");
     btn.appendChild(icon); btn.appendChild(word);
@@ -93,6 +111,7 @@
       sum.title = used.map(function (x) { return x.name + " " + counts[x.key]; }).join(", ");
     }
     function choose(key) {
+      if (!memberCode) return askJoin(true);
       key = key === now ? "" : key; // the same one again takes it back
       if (now) counts[now]--;
       if (key) counts[key] = (counts[key] || 0) + 1;
@@ -107,7 +126,7 @@
       if (busy || now === saved) return;
       busy = true;
       var sent = now;
-      fetch(API, { method: "POST", body: new URLSearchParams({ form: "react", post: post.id, visitor: visitor(), reaction: sent }) })
+      fetch(API, { method: "POST", body: new URLSearchParams({ form: "react", post: post.id, member: memberCode, old: mine.id || "", reaction: sent }) })
         .then(function (r) { return r.json(); })
         .then(function (data) {
           if (!data.ok) throw new Error(data.error);
@@ -117,13 +136,16 @@
           remember();
           if (now === saved) { counts = data.reactions; draw(); } else send();
         })
-        .catch(function () {
+        .catch(function (e) {
           busy = false;
           if (now) counts[now]--;
           if (saved) counts[saved] = (counts[saved] || 0) + 1;
           now = saved;
           draw();
-          err.textContent = "Your reaction was not saved. Please try again.";
+          if (e.message !== "member") { err.textContent = "Your reaction was not saved. Please try again."; return; }
+          memberCode = ""; // no longer in the members list
+          try { localStorage.removeItem("gg-member-code"); } catch (x) {}
+          askJoin(true);
         });
     }
 
@@ -140,12 +162,13 @@
     var mouse = false, wrap = el("div", "react-wrap");
     wrap.addEventListener("pointerenter", function (e) {
       mouse = e.pointerType === "mouse";
-      if (mouse) { clearTimeout(timer); timer = setTimeout(open, 180, true); }
+      if (mouse && memberCode) { clearTimeout(timer); timer = setTimeout(open, 180, true); }
     });
     wrap.addEventListener("pointerleave", function (e) {
       if (e.pointerType === "mouse") { mouse = false; clearTimeout(timer); timer = setTimeout(open, 300, false); }
     });
     btn.addEventListener("click", function (e) {
+      if (!memberCode) return askJoin(gate.hidden);
       if (mouse && e.detail) return choose(now || "like");
       open(!bar.classList.contains("open"));
     });
@@ -156,9 +179,10 @@
     wrap.addEventListener("focusout", function (e) { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) open(false); });
 
     open(false);
+    askJoin(false);
     draw();
     wrap.appendChild(btn); wrap.appendChild(pick);
-    bar.appendChild(wrap); bar.appendChild(sum); bar.appendChild(err);
+    bar.appendChild(wrap); bar.appendChild(sum); bar.appendChild(err); bar.appendChild(gate);
     return bar;
   }
 
@@ -193,12 +217,47 @@
     if (!API) return note("News is on its way. Please check back soon.");
     fetch(API + "?posts=1").then(function (r) { return r.json(); }).then(function (data) {
       posts = data.posts;
+      shown = 0;
+      bars = [];
       box.textContent = "";
       if (posts.length) showMore(); else note("No posts yet. Join now and be here for the first one.");
     }).catch(function () { note("The news could not load. Please refresh the page to try again."); });
   }
   more.addEventListener("click", showMore);
   load();
+
+  /* ---------- Stop the news emails (the link in each email ends in ?leave=code) ---------- */
+  var code = new URLSearchParams(location.search).get("leave");
+  if (code) {
+    var mail = document.getElementById("mail-box"), title = mail.querySelector("h2"), info = mail.querySelector("p"), press = mail.querySelector("button");
+    var want = "no";
+    mail.hidden = false;
+    mail.scrollIntoView({ block: "center" });
+    press.addEventListener("click", function () {
+      press.disabled = true;
+      fetch(API, { method: "POST", body: new URLSearchParams({ form: "news", code: code, want: want }) })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          press.disabled = false;
+          if (data.error === "gone") {
+            title.textContent = "This link does not work any more";
+            info.textContent = "Please use the link in your newest email from us, or write to us with the Contact button.";
+            press.hidden = true;
+            return;
+          }
+          if (!data.ok) throw new Error(data.error);
+          var off = want === "no";
+          title.textContent = off ? "Done. No more news emails" : "Welcome back to the news emails";
+          info.textContent = off ? "You are still a member of the community. Changed your mind?" : "We will email you when there is a new post.";
+          press.textContent = off ? "Get the emails again" : "Stop the emails";
+          want = off ? "yes" : "no";
+        })
+        .catch(function () {
+          press.disabled = false;
+          info.textContent = "That did not work. Please try again in a minute.";
+        });
+    });
+  }
 
   /* ---------- Join form ---------- */
   var form = document.getElementById("join-form"), msg = document.getElementById("join-msg");
@@ -210,9 +269,46 @@
   };
   var FAILED = "Something went wrong and you have not been added yet. Please try again.";
 
-  // The browser remembers the first name and joining date, so members are not asked to join again
+  // The browser remembers the first name, joining date and member code, so members are not asked to join again
   var page = document.documentElement.classList, done = document.getElementById("join-done");
-  function member(name, since, joined) { // joined: "new" or "already" right after sending the form
+  function signIn(data) {
+    memberCode = data.code || "";
+    try { localStorage.setItem("gg-member-code", memberCode); } catch (e) {}
+    remember();
+    bars.forEach(function (refresh) { refresh(); });
+  }
+  // A small form that recognises a member by email, for a new phone or browser
+  function emailForm(text, then) {
+    var f = el("form", "member-form"), label = el("label", "", text), input = el("input"), b = el("button", "", "Continue"), note = el("p");
+    input.type = "email"; input.required = true; input.maxLength = 120; input.autocomplete = "email"; input.placeholder = "Your email";
+    input.setAttribute("aria-label", "Your email");
+    note.setAttribute("role", "alert");
+    if (text) f.appendChild(label);
+    f.appendChild(input); f.appendChild(b); f.appendChild(note);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      note.textContent = "";
+      b.disabled = true;
+      fetch(API, { method: "POST", body: new URLSearchParams({ form: "member", email: input.value }) })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          b.disabled = false;
+          if (!data.ok) {
+            note.textContent = data.error === "unknown" ? "We could not find that email. Please check it, or join for free." : ERRORS[data.error] || "Please try again.";
+            return;
+          }
+          var name = "";
+          try { name = localStorage.getItem("gg-member") || ""; } catch (x) {}
+          input.value = "";
+          member(name, data.since, "already");
+          signIn(data);
+          then();
+        })
+        .catch(function () { b.disabled = false; note.textContent = "That did not work. Please try again."; });
+    });
+    return f;
+  }
+  function member(name, since, joined) { // joined: "new" or "already" right after sending a form
     var date = document.getElementById("join-since");
     document.getElementById("join-hello").textContent = "Welcome" + (joined === "new" ? "" : " back") + (name ? ", " + name : "") + "!";
     document.getElementById("join-text").textContent = joined === "already" ? "You are already a member of the GG Studio community."
@@ -226,13 +322,18 @@
     } catch (e) {}
   }
   if (page.contains("is-member")) member(localStorage.getItem("gg-member"), localStorage.getItem("gg-member-since") || "");
-  document.getElementById("join-already").addEventListener("click", function () { member("", ""); done.focus(); });
+  document.getElementById("join-already").appendChild(emailForm("Already a member?", function () { done.focus(); }));
   document.getElementById("join-again").addEventListener("click", function () {
     try {
       localStorage.removeItem("gg-member");
       localStorage.removeItem("gg-member-since");
+      localStorage.removeItem("gg-member-code");
+      localStorage.removeItem("gg-reactions");
     } catch (e) {}
+    memberCode = "";
+    mine = { posts: {} };
     page.remove("is-member");
+    load(); // draws the posts again without this member's reactions
     form.elements.first.focus();
   });
 
@@ -255,6 +356,7 @@
       .then(function (data) {
         if (!data.ok) return fail(ERRORS[data.error] || FAILED);
         member(form.elements.first.value.trim(), data.since || "", data.already ? "already" : "new");
+        signIn(data);
         form.reset();
         ready();
         done.focus();
