@@ -120,6 +120,7 @@
     .join .join-done { padding: 26px 0; text-align: center; outline: none; }
     .join-done svg { width: 58px; height: 58px; margin-bottom: 14px; color: var(--red2); }
     .join form[hidden] { display: none; }
+    .join-spam { margin: -8px 0 20px; padding: 12px 14px; border: 1px solid rgba(232,32,42,.4); border-radius: 12px; background: rgba(232,32,42,.1); color: #d5d5dc; font-size: 14px; }
     .join-code b { color: var(--text); overflow-wrap: anywhere; }
     .join .join-code input { font-size: 24px; font-weight: 600; letter-spacing: 8px; text-align: center; }
     #code-msg { margin-top: 14px; color: var(--red2); font-size: 14px; text-align: center; } #code-msg:empty { display: none; }
@@ -268,7 +269,8 @@
     </form>
     <form class="join-code for-guests" id="join-code" hidden>
       <h2>Check your email</h2>
-      <p class="join-intro">We sent a 6-digit code to <b id="code-email"></b>. It can take a minute. Please check your spam folder too.</p>
+      <p class="join-intro">We sent a 6-digit code to <b id="code-email"></b>. It can take a minute.</p>
+      <p class="join-spam"><b>Not in your inbox?</b> Look in your <b>Spam</b> or Junk folder for an email from GG Studio, and press "Not spam".</p>
       <label>Your code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="\s*([0-9]\s*){6}" maxlength="12" title="The 6 digits from the email" required></label>
       <button class="btn btn-red" type="submit">Confirm and join</button>
       <p id="code-msg" role="alert"></p>
@@ -319,7 +321,7 @@
   <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
 </footer>
 
-<script src="../community.js?v=20261226e"></script>
+<script src="../community.js?v=20261226f"></script>
 <script src="../donate.js?v=20261221g"></script>
 </body>
 </html>

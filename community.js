@@ -347,7 +347,8 @@
     var date = document.getElementById("join-since");
     document.getElementById("join-hello").textContent = "Welcome" + (joined === "new" ? "" : " back") + (name ? ", " + name : "") + "!";
     document.getElementById("join-text").textContent = joined === "already" ? "You are already a member of the GG Studio community."
-      : "You are part of the GG Studio community. Thank you for joining.";
+      : "You are part of the GG Studio community. Thank you for joining." +
+        (joined === "new" ? " We sent you a welcome email. If it is in your spam folder, please press \"Not spam\" so you get our news." : "");
     date.hidden = !/^\d{4}-\d\d-\d\d$/.test(since);
     date.textContent = date.hidden ? "" : "Member since " + niceDate(since);
     page.add("is-member");
