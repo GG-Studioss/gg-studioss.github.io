@@ -265,7 +265,11 @@
   var ERRORS = {
     missing: "Please fill in every field and tick the box.",
     email: "That email address does not look right. Please check it.",
-    busy: "Lots of people are joining right now. Please try again in a minute."
+    busy: "Lots of people are joining right now. Please try again in a minute.",
+    code: "That code is not right. Please check the email and try again.",
+    expired: "That code does not work any more. Please press \"Send the code again\".",
+    wait: "We already sent the code a few times. Please check your spam folder, or try again in 15 minutes.",
+    full: "We cannot send any more codes today. Please try again tomorrow."
   };
   var FAILED = "Something went wrong and you have not been added yet. Please try again.";
 
@@ -345,21 +349,57 @@
     msg.textContent = text;
     ready();
   }
+  // Second step: the visitor types the code we emailed, which shows that the address exists and is theirs
+  var step = document.getElementById("join-code"), codeInput = step.elements.code, codeMsg = document.getElementById("code-msg");
+  var stepButtons = step.querySelectorAll("button");
+  function showStep(on) {
+    step.hidden = !on;
+    form.hidden = on;
+    codeInput.value = codeMsg.textContent = "";
+  }
+  function post(code) {
+    var data = new URLSearchParams(new FormData(form));
+    if (code) data.set("code", code);
+    return fetch(API, { method: "POST", body: data }).then(function (r) { return r.json(); });
+  }
+  function joined(data) {
+    member(form.elements.first.value.trim(), data.since || "", data.already ? "already" : "new");
+    signIn(data);
+    form.reset();
+    ready();
+    showStep(false);
+    done.focus();
+  }
+  function fromStep(code) {
+    codeMsg.textContent = "";
+    stepButtons.forEach(function (b) { b.disabled = true; });
+    post(code)
+      .then(function (data) {
+        if (data.ok) return joined(data);
+        codeMsg.textContent = data.error === "confirm" ? "Sent. Please check your inbox and spam folder." : ERRORS[data.error] || FAILED;
+        codeInput.select();
+      })
+      .catch(function () { codeMsg.textContent = FAILED; })
+      .then(function () { stepButtons.forEach(function (b) { b.disabled = false; }); });
+  }
+  step.addEventListener("submit", function (e) { e.preventDefault(); fromStep(codeInput.value); });
+  document.getElementById("code-again").addEventListener("click", function () { fromStep(""); });
+  document.getElementById("code-back").addEventListener("click", function () { showStep(false); form.elements.email.focus(); });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!API) return fail("Sign-ups are not open yet. Please check back soon.");
     msg.textContent = "";
     send.disabled = true;
-    send.lastChild.textContent = "Joining...";
-    fetch(API, { method: "POST", body: new URLSearchParams(new FormData(form)) })
-      .then(function (r) { return r.json(); })
+    send.lastChild.textContent = "Please wait...";
+    post()
       .then(function (data) {
-        if (!data.ok) return fail(ERRORS[data.error] || FAILED);
-        member(form.elements.first.value.trim(), data.since || "", data.already ? "already" : "new");
-        signIn(data);
-        form.reset();
+        if (data.ok) return joined(data);
+        if (data.error !== "confirm") return fail(ERRORS[data.error] || FAILED);
         ready();
-        done.focus();
+        showStep(true);
+        document.getElementById("code-email").textContent = form.elements.email.value.trim();
+        codeInput.focus();
       })
       .catch(function () { fail(FAILED); });
   });
