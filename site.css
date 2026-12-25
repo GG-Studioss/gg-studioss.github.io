@@ -348,6 +348,9 @@ section { padding: 100px 7%; }
                         transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
 @media (prefers-reduced-motion: reduce) { .donate-pop, .donate-fab { transition: none; transform: none; } }
 
+/* Community members (remembered in this browser) see different buttons from guests */
+.is-member .for-guests, html:not(.is-member) .for-members { display: none !important; }
+
 /* FOOTER */
 footer { border-top: 1px solid var(--line); padding: 36px 7%; }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css?v=20261225c">
+  <link rel="stylesheet" href="../site.css?v=20261226a">
   <style>
     .com-hero {
       position: relative; isolation: isolate; overflow: hidden; text-align: center;
@@ -112,6 +112,10 @@
     .join .join-done { padding: 26px 0; text-align: center; outline: none; }
     .join-done svg { width: 58px; height: 58px; margin-bottom: 14px; color: var(--red2); }
     .join-done p { margin-top: 10px; color: var(--muted); }
+    #studio-news { scroll-margin-top: var(--nav-h); }
+    .join-done h2 { overflow-wrap: anywhere; }
+    .join .join-switch { margin-top: 16px; color: var(--muted); font-size: 13.5px; text-align: center; }
+    .join-switch button { padding: 4px; border: 0; background: none; color: var(--red2); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
     @media (min-width: 981px) and (min-height: 860px) { .join { position: sticky; top: calc(var(--nav-h) + var(--news-top) + 24px); } }
     @media (max-width: 980px) {
@@ -130,6 +134,7 @@
     }
     @media (max-width: 350px) { .join-two { grid-template-columns: 1fr; gap: 0; } }
   </style>
+<script>try { if (localStorage.getItem("gg-member") !== null) document.documentElement.classList.add("is-member"); } catch (e) {}</script>
 </head>
 <body>
 
@@ -151,7 +156,8 @@
 <header class="com-hero">
   <h1>Our <span>Community</span></h1>
   <p>Studio news, game updates and what we are working on next. Join in and be part of it.</p>
-  <a class="btn btn-red btn-join" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>Join the community</a>
+  <a class="btn btn-red btn-join for-guests" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>Join the community</a>
+  <a class="btn btn-red btn-join for-members" href="#studio-news">Read the studio news</a>
 
   <div class="reel" aria-hidden="true">
     <video class="on" data-clip="reel/cubic-odyssey" poster="reel/cubic-odyssey.jpg" muted playsinline preload="none"></video>
@@ -202,14 +208,14 @@
 
 <main class="com">
   <div class="com-news">
-    <h2>Studio news</h2>
+    <h2 id="studio-news">Studio news</h2>
     <div id="posts" aria-live="polite"><p class="post-note">Loading the latest news...</p></div>
     <button class="btn btn-ghost" id="more" type="button" hidden>Show more</button>
     <noscript><p class="post-note">Please turn on JavaScript to see the news and join.</p></noscript>
   </div>
 
   <section class="join" id="join" aria-labelledby="join-title">
-    <form id="join-form" method="post">
+    <form class="for-guests" id="join-form" method="post">
       <h2 id="join-title">Join the community</h2>
       <p class="join-intro">Free, and it takes less than a minute.</p>
       <div class="join-two">
@@ -223,11 +229,13 @@
       <label class="join-agree"><input type="checkbox" name="agree" value="yes" required><span>I am 13 or older, and I agree that GG Studio may save these details and email me its news, as described in the <a href="../privacy.html#community-sign-ups" target="_blank">Privacy Policy</a>.</span></label>
       <button class="btn btn-red btn-join" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Join the community</span></button>
       <p id="join-msg" role="alert"></p>
+      <p class="join-switch">Already a member? <button id="join-already" type="button">Hide this form</button></p>
     </form>
-    <div class="join-done" id="join-done" tabindex="-1" hidden>
+    <div class="join-done for-members" id="join-done" tabindex="-1">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
-      <h2>Welcome, <span id="join-name"></span>!</h2>
-      <p>You are part of the GG Studio community now. Thank you for joining.</p>
+      <h2 id="join-hello">Welcome!</h2>
+      <p>You are part of the GG Studio community. Thank you for joining.</p>
+      <p class="join-switch">Not you? <button id="join-again" type="button">Show the form</button></p>
     </div>
   </section>
 </main>
@@ -266,7 +274,7 @@
   <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
 </footer>
 
-<script src="../community.js?v=20261225c"></script>
+<script src="../community.js?v=20261226a"></script>
 <script src="../donate.js?v=20261221g"></script>
 </body>
 </html>

@@ -210,10 +210,28 @@
   };
   var FAILED = "Something went wrong and you have not been added yet. Please try again.";
 
-  function fail(text) {
-    msg.textContent = text;
+  // The browser remembers the first name, so members are not asked to join again
+  var page = document.documentElement.classList, done = document.getElementById("join-done");
+  function member(name, isNew) {
+    document.getElementById("join-hello").textContent = "Welcome" + (isNew ? "" : " back") + (name ? ", " + name : "") + "!";
+    page.add("is-member");
+    try { localStorage.setItem("gg-member", name); } catch (e) {}
+  }
+  if (page.contains("is-member")) member(localStorage.getItem("gg-member"));
+  document.getElementById("join-already").addEventListener("click", function () { member(""); done.focus(); });
+  document.getElementById("join-again").addEventListener("click", function () {
+    try { localStorage.removeItem("gg-member"); } catch (e) {}
+    page.remove("is-member");
+    form.elements.first.focus();
+  });
+
+  function ready() {
     send.disabled = false;
     send.lastChild.textContent = "Join the community";
+  }
+  function fail(text) {
+    msg.textContent = text;
+    ready();
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -225,11 +243,9 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (!data.ok) return fail(ERRORS[data.error] || FAILED);
-        var done = document.getElementById("join-done");
-        document.getElementById("join-name").textContent = form.elements.first.value.trim();
+        member(form.elements.first.value.trim(), true);
         form.reset();
-        form.hidden = true;
-        done.hidden = false;
+        ready();
         done.focus();
       })
       .catch(function () { fail(FAILED); });
