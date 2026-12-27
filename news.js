@@ -17,6 +17,7 @@
     { tag: "Update", text: "Memory Snap 1.0.3 is out, with a smoother start into your first case", link: "memory-snap/", until: "2027-01-31" },
     { tag: "Play free", text: "Water Plant Illusion: 15-level demo in your browser", link: "waterplant/" },
     { tag: "Play free", text: "Cubic Odyssey: all 25 levels of Season 1 in your browser", link: "cubicodyssey/" },
+    { tag: "Play free", text: "Police Pursuit: chase demo in your browser", link: "police-pursuit/" },
     { tag: "Out now", text: "Police Pursuit: free on iPhone and iPad", link: "police-pursuit/" },
     { tag: "Community", text: "Join the GG Studio community for news and updates", link: "community/" },
     { tag: "Coming 2028", text: "Water Plant Illusion: 150+ levels across 6 worlds", link: "waterplant/" },

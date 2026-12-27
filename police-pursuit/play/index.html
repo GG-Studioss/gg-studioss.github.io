@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Play the Police Pursuit demo in your browser | GG Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.jpg">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+canvas { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 100%; outline: none; touch-action: none; }
+#load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; }
+#load img { width: min(60vh, 80vw); height: min(60vh, 80vw); }
+#bar { width: min(60vh, 80vw); height: 10px; margin-top: 4vh; border-radius: 5px; background: #14204a; overflow: hidden; }
+#fill { width: 0; height: 100%; background: #ffc63a; }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load"><img src="logo.jpg" alt=""><div id="bar"><div id="fill"></div></div></div>
+<script>
+// The bridge between YouTube and the game. The game's side: Assets/_Game/Scripts/Services/Playables.cs, Assets/Plugins/WebGL/Playables.jslib.
+// The itch.io version: no YouTube script, no ads. The save stays in the player's browser, and the game rests while its tab is hidden.
+var PP = (function () {
+  var yt = typeof ytgame !== "undefined" && ytgame.IN_PLAYABLES_ENV ? ytgame : null;
+  var game = null, paused = false, muted = false, contexts = [], stopped = [], playing = new Set();
+  var saved = "", language = "", canSave = false, late = false, saving = false, next = null;
+
+  var SAVE = "police_pursuit_save";   // a private window or blocked site data may refuse: then the game runs without a save
+  function readSave() { try { return localStorage.getItem(SAVE) || ""; } catch (e) { return ""; } }
+  function writeSave(text) { try { localStorage.setItem(SAVE, text); } catch (e) {} }
+
+  function warn(what, error) { console.warn(what, error && (error.errorType || error.message || error)); if (yt) try { yt.health.logWarning(); } catch (e) {} }
+  function tell(method, text) { if (game) game.SendMessage("[Playables]", method, text === undefined ? "" : String(text)); }
+  function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+
+  // Sound: everything the game plays goes through one volume of ours, which no switch in the game can turn up again
+  function setMuted(on) { muted = on; contexts.forEach(function (c) { c.master.gain.value = on ? 0 : 1; }); }
+  var Base = window.AudioContext || window.webkitAudioContext;
+  if (Base) {
+    window.AudioContext = window.webkitAudioContext = class extends Base {
+      constructor(options) {
+        super(options);
+        // Explosions, sirens and music together go far over the maximum, which crackles: a limiter holds only the peaks back
+        var master = this.createGain(), limit = this.createDynamicsCompressor(), level = this.createGain();
+        limit.threshold.value = -3; limit.knee.value = 0; limit.ratio.value = 20; limit.attack.value = 0.001; limit.release.value = 0.12;
+        level.gain.value = 0.85;   // takes back what a browser's limiter adds to quiet sounds
+        master.connect(limit); limit.connect(level); level.connect(super.destination);
+        master.gain.value = muted ? 0 : 1;
+        this.master = master;
+        contexts.push(this);
+      }
+      get destination() { return this.master || super.destination; }
+      resume() { return paused ? Promise.resolve() : super.resume(); }   // a tap must not start the sound during a pause
+    };
+    var play = HTMLMediaElement.prototype.play;   // long sounds and music
+    HTMLMediaElement.prototype.play = function () {
+      playing.add(this);
+      if (paused) { stopped.push(this); return Promise.resolve(); }
+      return play.apply(this, arguments);
+    };
+  }
+
+  // Unity's own once-a-second timer runs the game on when its loop is quiet: it has to rest in a pause too. YouTube's timers go on.
+  var every = window.setInterval;
+  window.setInterval = function (work, ms) {
+    var rest = Array.prototype.slice.call(arguments, 2), engine = typeof work === "function" && /\.framework\.js/.test(new Error().stack);
+    if (!engine) return every.apply(window, arguments);
+    return every.call(window, function () { if (!paused) work.apply(null, rest); }, ms);
+  };
+
+  // The engine looks at mouse and keys once a frame: a click or key let go within the same frame (a trackpad tap) would be lost.
+  // So the engine hears of a release at least 50 ms after the press.
+  var listen = EventTarget.prototype.addEventListener, pressed = {}, late50 = { mouseup: "mousedown", keyup: "keydown" };
+  ["mousedown", "keydown"].forEach(function (n) { listen.call(window, n, function (e) { if (!e.repeat) pressed[n + (e.code || e.button)] = performance.now(); }, true); });
+  // How far the wheel went, in notches of 100 pixels (Playables.Wheel): the engine only tells the game that it moved.
+  var wheel = 0, wheelAt = 0;
+  listen.call(window, "wheel", function (e) {
+    var now = performance.now(), by = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (now - wheelAt > 150) wheel = 0;   // turned somewhere else, long ago
+    wheelAt = now;
+    wheel += by / (e.deltaMode === 1 ? 3 : e.deltaMode === 2 ? 0.2 : 100);
+  }, { capture: true, passive: true });
+  function wheeled() { var by = wheel; wheel = 0; return String(by); }
+  EventTarget.prototype.addEventListener = function (type, work, options) {
+    var press = late50[type];
+    if (!press || typeof work !== "function" || !/\.framework\.js/.test(new Error().stack)) return listen.call(this, type, work, options);
+    return listen.call(this, type, function (e) {
+      var self = this, rest = 50 - (performance.now() - (pressed[press + (e.code || e.button)] || 0));
+      if (rest > 0) setTimeout(function () { work.call(self, e); }, rest); else work.call(self, e);
+    }, options);
+  };
+
+  // Pause: the game saves, then its loop stops altogether: no logic, no picture, no sound
+  function pause() {
+    if (paused) return;
+    tell("Paused");
+    paused = true;
+    if (game) game.Module.pauseMainLoop();
+    contexts.forEach(function (c) { c.suspend(); });
+    playing.forEach(function (m) { if (!m.paused) { m.pause(); stopped.push(m); } else if (stopped.indexOf(m) < 0) playing.delete(m); });
+  }
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    contexts.forEach(function (c) { c.resume().catch(function () {}); });
+    stopped.splice(0).forEach(function (m) { m.play().catch(function () {}); });
+    if (game) game.Module.resumeMainLoop();
+    tell("Resumed");
+  }
+
+  // Without an answer from loadData nothing may be saved: it would wipe the player's progress
+  async function loadSave() {
+    for (var i = 0; i < 3; i++) {
+      try {
+        var text = await yt.game.loadData();
+        if (late) return "";   // the game runs already, without the old progress
+        canSave = true;
+        return text || "";
+      } catch (e) { warn("Save not loaded", e); await wait(500 * (i + 1)); }
+    }
+    return "";
+  }
+  async function send() {
+    if (saving) return;
+    saving = true;
+    while (next !== null) {
+      var text = next; next = null;
+      try { await yt.game.saveData(text); }
+      catch (e) { warn("Not saved", e); if (next === null) next = text; await wait(5000); }
+    }
+    saving = false;
+  }
+  function ad(kind, id, request) {
+    var done = function (result) { tell("AdDone", kind + "|" + id + "|" + result); };
+    try { request().then(function (won) { done(won === true ? "won" : "closed"); }, function (e) { warn("No ad", e); done("failed"); }); }
+    catch (e) { warn("No ad", e); setTimeout(done, 0, "failed"); }
+  }
+
+  if (yt) {
+    muted = !yt.system.isAudioEnabled();
+    yt.system.onAudioEnabledChange(function (on) { setMuted(!on); });
+    yt.system.onPause(pause);
+    yt.system.onResume(resume);
+    window.addEventListener("error", function () { try { yt.health.logError(); } catch (e) {} });
+  }
+  else document.addEventListener("visibilitychange", function () { document.hidden ? pause() : resume(); });
+
+  return {
+    // Everything the game needs before its first line runs. A silent YouTube must not hold it for ever.
+    prepare: async function () {
+      if (!yt) { saved = readSave(); return; }
+      var answers = Promise.all([
+        loadSave().then(function (text) { saved = text; }),
+        yt.system.getLanguage().then(function (l) { language = l || ""; }, function (e) { warn("No language", e); })]);
+      await Promise.race([answers, wait(8000).then(function () { late = !canSave; })]);
+      if (!canSave) saved = "";
+    },
+    started: function (instance) { game = instance; if (paused) game.Module.pauseMainLoop(); },
+    firstFrame: function () { if (yt) yt.game.firstFrameReady(); },
+
+    // Called by the game
+    text: function (what) { return what === "wheel" ? wheeled() : what === "save" ? saved : what === "language" ? language : what === "keys" ? (matchMedia("(hover: hover) and (pointer: fine)").matches ? "1" : "") : what === "youtube" ? (yt ? "1" : "") : yt && yt.ads ? "1" : ""; },
+    ready: function () { if (yt) yt.game.gameReady(); },
+    save: function (text) { if (!yt) writeSave(text); else if (yt && canSave) { next = text; send(); } },
+    score: function (value) { if (yt) yt.engagement.sendScore({ value: Number(value) }).catch(function (e) { warn("Score not sent", e); }); },
+    interstitial: function (id) { ad("full", id, function () { return yt.ads.requestInterstitialAd(); }); },
+    rewarded: function (text) { var p = text.split("|"); ad("reward", p[0], function () { return yt.ads.requestRewardedAd(p[1]); }); }
+  };
+})();
+</script>
+<script src="Build/Web.loader.js"></script>
+<script>
+var prepared = PP.prepare();
+// Compiling while the file still comes in takes a phone about 20 seconds; the whole file at once is there in 4 and compiled in 0.1
+WebAssembly.instantiateStreaming = async function (source, imports) {
+  var answer = await source;
+  if (!answer.ok) throw new Error("Game code: " + answer.status);
+  return WebAssembly.instantiate(await answer.arrayBuffer(), imports);
+};
+requestAnimationFrame(function () { requestAnimationFrame(PP.firstFrame); });   // the loading bar is on the screen
+// The download starts at once; the game itself waits until YouTube has answered
+createUnityInstance(document.getElementById("unity-canvas"), {
+    preRun: [function (module) {
+      module.addRunDependency("youtube");
+      var go = function () { module.removeRunDependency("youtube"); };
+      prepared.then(go, go);
+    }],
+    arguments: [],
+    dataUrl: "Build/Web.data",
+    frameworkUrl: "Build/Web.framework.js",
+    codeUrl: "Build/Web.wasm",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "GG Studio",
+    productName: "Police Pursuit",
+    productVersion: "1.8",
+    showBanner: function (message, type) { if (type === "error") console.error(message); }
+}, function (progress) {
+  document.getElementById("fill").style.width = 100 * progress + "%";
+}).then(function (instance) {
+  // The engine's first frames take a moment and are black: the logo stays until the game's own loading picture is there
+  var frames = 0;
+  requestAnimationFrame(function next() { if (++frames < 6) requestAnimationFrame(next); else document.getElementById("load").remove(); });
+  PP.started(instance);
+});
+</script>
+</body>
+</html>
