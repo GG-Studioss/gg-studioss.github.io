@@ -59,12 +59,12 @@
     .post-video span::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 22px; translate: 2px 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
     .post-video button:focus-visible { outline: 3px solid var(--red2); outline-offset: -3px; }
     .post-pics { margin-top: 18px; }
-    .post-pics a { display: block; border-radius: 14px; overflow: hidden; background: #0e0e12; border: 1px solid var(--line); }
+    .post-pics > * { display: block; border-radius: 14px; overflow: hidden; background: #0e0e12; border: 1px solid var(--line); }
     .post-pics img { width: 100%; max-height: 560px; object-fit: contain; transition: transform .3s; }
     .post-pics.many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .post-pics.many img { aspect-ratio: 4 / 3; max-height: none; object-fit: cover; }
-    .post-pics.many a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
-    .post-pics.many a:first-child:nth-last-child(odd) img { aspect-ratio: 16 / 9; }
+    .post-pics.many img { aspect-ratio: 4 / 3; max-height: none; }
+    .post-pics.many > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+    .post-pics.many > :first-child:nth-last-child(odd) img { aspect-ratio: 16 / 9; }
     .post-pics a:hover img { transform: scale(1.02); }
     .react { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
     .react-wrap { position: relative; }
@@ -321,7 +321,7 @@
   <p class="copy">&copy; 2026 GG Studio. All rights reserved.</p>
 </footer>
 
-<script src="../community.js?v=20261226f"></script>
+<script src="../community.js?v=20261228a"></script>
 <script src="../donate.js?v=20261221g"></script>
 </body>
 </html>

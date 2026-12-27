@@ -25,19 +25,20 @@
     return isNaN(date) ? d : date.toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" });
   }
   // Pictures live in the studio's Google Drive
-  function picture(id, i, total, title) {
-    var a = el("a"), img = el("img"), base = "https://lh3.googleusercontent.com/d/" + id;
-    a.href = base + "=w1600"; a.target = "_blank"; a.rel = "noopener";
+  // A picture opens the link of its post. Without a link it is just a picture
+  function picture(id, i, total, title, link) {
+    var frame = el(link ? "a" : "div"), img = el("img"), base = "https://lh3.googleusercontent.com/d/" + id;
+    if (link) { frame.href = link; frame.target = "_blank"; frame.rel = "noopener"; }
     img.alt = title + (total > 1 ? ", image " + (i + 1) + " of " + total : "");
     img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
     img.onerror = function () { // second address for the same picture, then give up quietly
-      img.onerror = function () { a.remove(); };
+      img.onerror = function () { frame.remove(); };
       img.src = "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200";
     };
     img.src = base + "=w1200";
-    a.appendChild(img);
-    return a;
+    frame.appendChild(img);
+    return frame;
   }
   /* ---------- Reactions ---------- */
   // Same names as REACTIONS in Code.gs
@@ -226,15 +227,16 @@
       card.appendChild(el("p", "", p.text));
       var clip = video(p.video, p.title);
       if (clip) card.appendChild(clip);
+      var link = /^https:\/\//.test(p.link) ? p.link : "";
       var ids = (p.images || []).filter(function (id) { return /^[\w-]+$/.test(id); });
       if (ids.length) {
         var pics = el("div", "post-pics" + (ids.length > 1 ? " many" : ""));
-        ids.forEach(function (id, i) { pics.appendChild(picture(id, i, ids.length, p.title)); });
+        ids.forEach(function (id, i) { pics.appendChild(picture(id, i, ids.length, p.title, link)); });
         card.appendChild(pics);
       }
-      if (/^https:\/\//.test(p.link)) {
+      if (link) {
         var a = el("a", "", "Read more");
-        a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+        a.href = link; a.target = "_blank"; a.rel = "noopener";
         a.setAttribute("aria-label", "Read more: " + p.title);
         card.appendChild(a);
       }
