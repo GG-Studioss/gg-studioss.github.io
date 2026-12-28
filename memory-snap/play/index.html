@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Play the Memory Snap demo in your browser | GG Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1024; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
+canvas { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 100%; outline: none; touch-action: none; }
+#load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0b1024; text-align: center; padding: 0 6vw; }
+#load img { width: min(30vh, 40vw); height: min(30vh, 40vw); border-radius: 22%; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+#title { margin-top: 3vh; font-size: clamp(18px, 3.2vh, 30px); font-weight: 700; }
+#bar { width: min(50vh, 70vw); height: 10px; margin-top: 3vh; border-radius: 5px; background: #1c2650; overflow: hidden; }
+#fill { width: 0; height: 100%; background: #f2a43a; transition: width .2s; }
+#note { margin-top: 2vh; font-size: clamp(12px, 1.9vh, 16px); color: #aab3d6; max-width: 40em; }
+#note a { color: #f2a43a; }
+#turn { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: #0b1024; text-align: center; padding: 0 8vw; font-size: 20px; font-weight: 700; }
+#turn i { width: 54px; height: 96px; margin-bottom: 44px; border: 5px solid #f2a43a; border-radius: 14px; animation: turn 2.4s ease-in-out infinite; }
+@keyframes turn { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { #turn i { animation: none; transform: rotate(-90deg); } }
+@media (orientation: portrait) { .phone.ready #turn { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load">
+  <img src="logo.png" alt="">
+  <div id="title">Memory Snap demo</div>
+  <div id="bar"><div id="fill"></div></div>
+  <div id="note">Loading...</div>
+</div>
+<div id="turn"><i></i>Turn your phone sideways to play</div>
+<script>
+// Web demo of Memory Snap (branch memory-snap-web-demo, page source tools/webdemo/index.html): case 1 only.
+// The save stays in this browser. The game rests while its tab is hidden.
+(function () {
+  var canvas = document.getElementById("unity-canvas");
+  var fill = document.getElementById("fill"), note = document.getElementById("note"), load = document.getElementById("load");
+  var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+
+  if (mobile) {
+    document.body.classList.add("phone");
+    note.textContent = "Loading... Turn your phone sideways to play.";
+  }
+
+  // A sharp picture without making phones render far more pixels than they can handle
+  var dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.5);
+
+  var config = {
+    dataUrl: "Build/webdemo.data.unityweb",
+    frameworkUrl: "Build/webdemo.framework.js.unityweb",
+    codeUrl: "Build/webdemo.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "GG STUDIO",
+    productName: "Memory Snap Demo",
+    productVersion: "1.0",
+    devicePixelRatio: dpr,
+    matchWebGLToCanvasSize: true
+  };
+
+  // Slow computers and phones: when two checks in a row stay under 28 frames a second, draw fewer pixels (never under
+  // 540 lines, so text stays readable). Unity reads Module.devicePixelRatio again every frame.
+  function keepItSmooth(module) {
+    var frames = 0, slow = 0, from = performance.now();
+    requestAnimationFrame(function tick(now) {
+      requestAnimationFrame(tick);
+      if (document.hidden || now - from > 4000 || (mobile && window.innerHeight > window.innerWidth)) { frames = 0; slow = 0; from = now; return; }
+      frames++;
+      if (now - from < 2000) return;
+      slow = frames * 1000 / (now - from) < 28 ? slow + 1 : 0;
+      frames = 0; from = now;
+      var least = Math.min(dpr, 540 / Math.max(1, Math.min(window.innerHeight, window.innerWidth)));
+      if (slow < 2 || module.devicePixelRatio <= least) return;
+      module.devicePixelRatio = Math.max(least, module.devicePixelRatio * 0.8);
+      slow = 0;
+    });
+  }
+
+  function fail(message) {
+    load.style.display = "flex";
+    note.innerHTML = message + ' <a href="https://apps.apple.com/app/id6830852938" target="_blank" rel="noopener">Get the full game on the App Store</a>.';
+  }
+
+  var script = document.createElement("script");
+  script.src = "Build/webdemo.loader.js";
+  script.onload = function () {
+    createUnityInstance(canvas, config, function (p) { fill.style.width = Math.round(p * 100) + "%"; })
+      .then(function (game) {
+        load.style.display = "none";
+        document.body.classList.add("ready");
+        canvas.focus();
+        keepItSmooth(game.Module);
+        document.addEventListener("visibilitychange", function () {
+          try { document.hidden ? game.Module.pauseMainLoop() : game.Module.resumeMainLoop(); } catch (e) {}
+        });
+      })
+      .catch(function (e) { console.error(e); fail("This browser could not start the demo. Try a recent Chrome, Safari, Edge or Firefox."); });
+  };
+  script.onerror = function () { fail("The demo could not load. Check your connection and reload the page."); };
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>
