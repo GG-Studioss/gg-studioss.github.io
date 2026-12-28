@@ -178,7 +178,7 @@ var PP = (function () {
   };
 })();
 </script>
-<script src="Build/Web.loader.js"></script>
+<script src="v2/Build/Web.loader.js"></script>
 <script>
 var prepared = PP.prepare();
 // Compiling while the file still comes in takes a phone about 20 seconds; the whole file at once is there in 4 and compiled in 0.1
@@ -196,10 +196,10 @@ createUnityInstance(document.getElementById("unity-canvas"), {
       prepared.then(go, go);
     }],
     arguments: [],
-    dataUrl: "Build/Web.data",
-    frameworkUrl: "Build/Web.framework.js",
-    codeUrl: "Build/Web.wasm",
-    streamingAssetsUrl: "StreamingAssets",
+    dataUrl: "v2/Build/Web.data",
+    frameworkUrl: "v2/Build/Web.framework.js",
+    codeUrl: "v2/Build/Web.wasm",
+    streamingAssetsUrl: "v2/StreamingAssets",
     companyName: "GG Studio",
     productName: "Police Pursuit",
     productVersion: "1.8",
