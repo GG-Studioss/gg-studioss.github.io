@@ -20,7 +20,9 @@ canvas { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 
 #turn i { width: 54px; height: 96px; margin-bottom: 44px; border: 5px solid #f2a43a; border-radius: 14px; animation: turn 2.4s ease-in-out infinite; }
 @keyframes turn { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
 @media (prefers-reduced-motion: reduce) { #turn i { animation: none; transform: rotate(-90deg); } }
-@media (orientation: portrait) { .phone.ready #turn { display: flex; } }
+#turn button { display: none; margin-top: 32px; padding: 14px 30px; border: 0; border-radius: 12px; background: #f2a43a; color: #0b1024; font: inherit; }
+.canlock #turn button { display: block; }
+@media (orientation: portrait) { .phone #turn { display: flex; } }
 </style>
 </head>
 <body>
@@ -31,7 +33,7 @@ canvas { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 
   <div id="bar"><div id="fill"></div></div>
   <div id="note">Loading...</div>
 </div>
-<div id="turn"><i></i>Turn your phone sideways to play</div>
+<div id="turn"><i></i><span>Turn your phone sideways to play</span><button type="button">Play sideways</button></div>
 <script>
 // Web demo of Memory Snap (branch memory-snap-web-demo, page source tools/webdemo/index.html): case 1 only.
 // The save stays in this browser. The game rests while its tab is hidden.
@@ -42,7 +44,17 @@ canvas { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 
 
   if (mobile) {
     document.body.classList.add("phone");
-    note.textContent = "Loading... Turn your phone sideways to play.";
+    // Android browsers can turn the game sideways themselves in full screen, even with the phone's auto-rotate off.
+    // iPhones can't, so they only get the hint. Shown from the start: Chrome's "exit full screen" message covers the
+    // bottom of the screen for some seconds, which then pass while the game loads.
+    if (document.documentElement.requestFullscreen && screen.orientation && screen.orientation.lock) {
+      document.body.classList.add("canlock");
+      document.querySelector("#turn button").addEventListener("click", function () {
+        document.documentElement.requestFullscreen({ navigationUI: "hide" })
+          .then(function () { return screen.orientation.lock("landscape"); })
+          .catch(function () { document.body.classList.remove("canlock"); });
+      });
+    }
   }
 
   // A sharp picture without making phones render far more pixels than they can handle
@@ -89,7 +101,6 @@ canvas { display: block; position: fixed; left: 0; top: 0; width: 100%; height: 
     createUnityInstance(canvas, config, function (p) { fill.style.width = Math.round(p * 100) + "%"; })
       .then(function (game) {
         load.style.display = "none";
-        document.body.classList.add("ready");
         canvas.focus();
         keepItSmooth(game.Module);
         document.addEventListener("visibilitychange", function () {
