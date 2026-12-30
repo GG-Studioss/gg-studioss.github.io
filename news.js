@@ -12,6 +12,7 @@
   "use strict";
 
   var NEWS = [
+    { tag: "New", text: "Police Pursuit is live on GamePix: play it free in your browser", link: "https://www.gamepix.com/play/police-pursuit" },
     { tag: "Event", text: "Memory Snap: the New Year special case opens Dec 26", link: "memory-snap/", until: "2026-12-25" },
     { tag: "Live now", text: "Memory Snap: play the New Year special case until Jan 8", link: "memory-snap/", from: "2026-12-26", until: "2027-01-08" },
     { tag: "Update", text: "Memory Snap 1.0.3 is out, with a smoother start into your first case", link: "memory-snap/", until: "2027-01-31" },

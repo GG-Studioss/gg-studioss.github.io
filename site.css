@@ -130,6 +130,7 @@ h1, h2, h3 { font-family: Sora, Inter, Arial, sans-serif; line-height: 1.15; }
 }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .btn svg { width: 18px; height: 18px; flex: none; }
+.btn img { width: 22px; height: 22px; flex: none; }
 .btn-red { background: var(--red); color: #fff; box-shadow: 0 8px 24px rgba(232,32,42,.25); }
 .btn-red:hover { background: var(--red2); transform: translateY(-2px); }
 /* Join button: a soft light passes over it now and then; on hover it glows and the arrow moves on */
