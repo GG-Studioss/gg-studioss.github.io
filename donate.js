@@ -12,8 +12,9 @@
  *   [data-donate-only]  elements kept hidden (via the hidden attribute) until a link is set
  *   <script src="donate.js" data-game="Game name">  adds the "Enjoying ...?" popup on a game page
  *
- * Every page that loads this file also gets a small floating "Support us on Patreon"
- * button in the bottom corner. It steps aside while the game-page popup is open.
+ * Every page that loads this file also gets a small round Patreon button in the bottom
+ * corner. The first click opens it to "Support us on Patreon", the next one goes to Patreon.
+ * Clicking anywhere else makes it round again. It steps aside while the game-page popup is open.
  */
 (function () {
   "use strict";
@@ -55,9 +56,26 @@
   fab.target = "_blank";
   fab.rel = "noopener";
   fab.innerHTML = PATREON_ICON + "<span>Support us on Patreon</span>";
+  function fabOpen(on) {
+    fab.classList.toggle("is-open", on);
+    fab.setAttribute("aria-expanded", String(on));
+  }
+  fabOpen(false);
+  fab.addEventListener("click", function (e) {
+    if (fab.classList.contains("is-open") && e.detail < 2) { // detail 2: the second half of a double click
+      setTimeout(function () { fabOpen(false); }, 0);
+      return;
+    }
+    e.preventDefault();
+    fabOpen(true);
+    fab.focus({ preventScroll: true }); // Safari does not focus a clicked link by itself
+  });
+  fab.addEventListener("blur", function () { fabOpen(false); });
+  document.addEventListener("pointerdown", function (e) { if (!fab.contains(e.target)) fabOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fabOpen(false); });
   document.body.appendChild(fab);
   document.body.classList.add("has-donate-fab"); // footer leaves room for it
-  function fabVisible(on) { fab.classList.toggle("is-hidden", !on); }
+  function fabVisible(on) { fabOpen(false); fab.classList.toggle("is-hidden", !on); }
 
   if (!gameName) return; // the popup is only for game pages
 
