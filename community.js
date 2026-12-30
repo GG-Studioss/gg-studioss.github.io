@@ -334,8 +334,8 @@
             note.textContent = data.error === "unknown" ? "We could not find that email. Please check it, or join for free." : ERRORS[data.error] || "Please try again.";
             return;
           }
-          var name = "";
-          try { name = localStorage.getItem("gg-member") || ""; } catch (x) {}
+          var name = data.first || "";
+          try { name = name || localStorage.getItem("gg-member") || ""; } catch (x) {}
           input.value = "";
           member(name, data.since, "already");
           signIn(data);
@@ -359,7 +359,16 @@
       localStorage.setItem("gg-member-since", since);
     } catch (e) {}
   }
-  if (page.contains("is-member")) member(localStorage.getItem("gg-member"), localStorage.getItem("gg-member-since") || "");
+  if (page.contains("is-member")) {
+    member(localStorage.getItem("gg-member"), localStorage.getItem("gg-member-since") || "");
+    // Remembered without a name (from before the name came from the members list): get it now
+    if (!localStorage.getItem("gg-member") && memberCode) {
+      fetch(API, { method: "POST", body: new URLSearchParams({ form: "member", member: memberCode }) })
+        .then(function (r) { return r.json(); })
+        .then(function (data) { if (data.ok && data.first && page.contains("is-member")) member(data.first, data.since); })
+        .catch(function () {}); // the page works without the name too
+    }
+  }
   document.getElementById("join-already").appendChild(emailForm("Already a member?", function () { done.focus(); }));
   document.getElementById("join-again").addEventListener("click", function () {
     try {
@@ -397,7 +406,7 @@
     return fetch(API, { method: "POST", body: data }).then(function (r) { return r.json(); });
   }
   function joined(data) {
-    member(form.elements.first.value.trim(), data.since || "", data.already ? "already" : "new");
+    member(data.first || form.elements.first.value.trim(), data.since || "", data.already ? "already" : "new");
     signIn(data);
     form.reset();
     ready();
