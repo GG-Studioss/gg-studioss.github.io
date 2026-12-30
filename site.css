@@ -358,7 +358,8 @@ footer { border-top: 1px solid var(--line); padding: 36px 7%; }
 .foot-links { display: flex; gap: 26px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
 .foot-links a:hover { color: var(--text); }
-.social { display: flex; gap: 12px; }
+.social { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 359px) { .social { gap: 5px; } } /* six icons in one row on the smallest phones */
 .social a {
   width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--line); border-radius: 50%; color: var(--muted); transition: .2s;
