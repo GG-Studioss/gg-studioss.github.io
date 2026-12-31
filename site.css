@@ -352,6 +352,26 @@ section { padding: 100px 7%; }
                         transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
 @media (prefers-reduced-motion: reduce) { .donate-pop, .donate-fab, .donate-fab span { transition: none; transform: none; } }
 
+/* Holiday picture that pops up once per visit (built by greeting.js) */
+.greeting {
+  position: fixed; inset: 0; margin: auto; padding: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 24px;
+  width: min(520px, calc(100vw - 32px), calc(100vh - 48px)); height: fit-content; max-width: none; max-height: none;
+  overflow: hidden; background: #0a0a0c; box-shadow: 0 30px 90px rgba(0,0,0,.7); outline: none;
+  animation: greeting-in .4s ease both;
+}
+.greeting::backdrop { background: rgba(0,0,0,.74); animation: greeting-dim .4s ease both; }
+.greeting img { display: block; width: 100%; height: auto; }
+.greeting button {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.35); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: rgba(10,10,12,.88); color: #fff; cursor: pointer; transition: background .2s;
+}
+.greeting button:hover { background: var(--red); }
+.greeting button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.greeting button svg { width: 20px; height: 20px; }
+@keyframes greeting-in { from { opacity: 0; transform: scale(.94); } }
+@keyframes greeting-dim { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .greeting, .greeting::backdrop { animation: none; } }
+
 /* Community members (remembered in this browser) see different buttons from guests */
 .is-member .for-guests, html:not(.is-member) .for-members { display: none !important; }
 
