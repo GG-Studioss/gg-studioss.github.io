@@ -12,12 +12,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css?v=20270101a">
+  <link rel="stylesheet" href="../site.css?v=20270102a">
   <style>
     .gallery-wide { grid-template-columns: repeat(3, 1fr); }
     .video { max-width: 960px; margin: auto; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
              border: 1px solid var(--line); background: #000; }
     .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .update-pic { display: block; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); transition: border-color .2s; }
+    .update-pic:hover { border-color: var(--red); }
+    .update-pic img { display: block; width: 100%; height: auto; }
     .note { max-width: 960px; margin: 28px auto 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
     @media (max-width: 900px) {
       .gallery-wide { grid-template-columns: 1fr; max-width: 640px; }
@@ -26,7 +29,7 @@
 </head>
 <body>
 
-<script src="../news.js?v=20261230a"></script>
+<script src="../news.js?v=20270102a"></script>
 <nav class="nav">
   <a class="brand" href="../">
     <img src="../gg-studio-logo.png" alt="GG Studio logo">
@@ -44,7 +47,7 @@
 <header class="page-hero">
   <div>
     <img class="icon-lg" src="../policechase-icon.jpg" alt="Police Pursuit icon">
-    <span class="tag">Out now &middot; iPhone, iPad and GamePix</span>
+    <span class="tag tag-red">New update out now &middot; iPhone and iPad</span>
     <h1 style="margin-top:16px">Police Pursuit</h1>
     <p>
       The whole police force is after you. Steer left and right, drift out of every trap and
@@ -67,6 +70,27 @@
   </div>
 </header>
 
+<section id="update">
+  <div class="featured-grid">
+    <a class="update-pic" href="https://apps.apple.com/app/id6742723570" target="_blank" rel="noopener">
+      <img src="update-1.8.webp" width="1080" height="1080" loading="lazy" alt="Police Pursuit: the biggest update yet. New mode: Zombies. Play free on the App Store">
+    </a>
+    <div class="featured-text">
+      <div class="eyebrow">New in version 1.8</div>
+      <h2 style="font-size:34px;margin-bottom:24px">The biggest update yet</h2>
+      <ul class="facts">
+        <li><b>New modes</b> Zombies, Desert and Night City</li>
+        <li><b>Worlds</b> City, Snow, Mars, Halloween and Gangster, all rebuilt</li>
+        <li><b>Police</b> Tanks, helicopters, roadblocks and spike strips</li>
+        <li><b>Power-ups</b> Turbo Ram, Shield, EMP, Decoy, Mines, Rockets, Blast and Freeze</li>
+        <li><b>Chase</b> Wanted stars, near misses and police crash combos</li>
+        <li><b>New look</b> Minimap, player profile, ranks and new sounds</li>
+      </ul>
+      <a href="https://apps.apple.com/app/id6742723570" target="_blank" rel="noopener" class="btn btn-red"><img src="../appstore-logo.png" alt="">Get the update</a>
+    </div>
+  </div>
+</section>
+
 <section class="featured" id="screens">
   <div class="section-head">
     <div class="eyebrow">Screenshots</div>
@@ -80,7 +104,7 @@
     <figure><img src="screenshots/5.jpg" alt="A car chased on Mars under a flying saucer"><figcaption>Low gravity on Mars</figcaption></figure>
     <figure><img src="screenshots/6.jpg" alt="A yellow car sending a golden shock wave at the police"><figcaption>Power-ups that hit back</figcaption></figure>
   </div>
-  <p class="note">These pictures show the big new update. It is in review for iPhone and iPad now and coming soon.</p>
+  <p class="note">These pictures are from the new update, out now for iPhone and iPad.</p>
 </section>
 
 <section id="video">
@@ -129,9 +153,9 @@
         <li><b>Controls</b> Tap or hold left and right, or arrow keys</li>
         <li><b>Platforms</b> iPhone, iPad and GamePix, demo on the web</li>
         <li><b>Engine</b> Unity 6</li>
-        <li><b>Status</b> Out now, browser demo playable</li>
+        <li><b>Status</b> Out now, version 1.8, browser demo playable</li>
         <li><b>Price</b> Free, with optional purchases</li>
-        <li><b>Age</b> 4+</li>
+        <li><b>Age</b> 12+</li>
       </ul>
     </div>
     <div class="featured-text">
@@ -141,7 +165,8 @@
         <li><b>Free Ride</b> Endless chase, in the demo</li>
         <li><b>Desert</b> Sand, dunes and rolling tumbleweeds, in the demo</li>
         <li><b>Missions</b> 25 in the full game, 5 in the demo</li>
-        <li><b>City</b> Traffic by day, neon at night</li>
+        <li><b>City</b> Busy traffic by day</li>
+        <li><b>Night City</b> The chase under neon lights</li>
         <li><b>Zombies</b> Waves that grab your roof</li>
         <li><b>Worlds</b> Snow, Mars, Halloween and Gangsters</li>
       </ul>
@@ -188,6 +213,6 @@
 </footer>
 
 <script src="../donate.js?v=20261230a" data-game="Police Pursuit"></script>
-<script src="../greeting.js?v=20270101a"></script>
+<script src="../greeting.js?v=20270102a"></script>
 </body>
 </html>

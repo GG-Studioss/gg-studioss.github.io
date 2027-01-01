@@ -12,6 +12,7 @@
   "use strict";
 
   var NEWS = [
+    { tag: "Update", text: "Police Pursuit: the biggest update yet is out now on iPhone and iPad", link: "police-pursuit/#update", until: "2027-02-28" },
     { tag: "New", text: "Police Pursuit is live on GamePix: play it free in your browser", link: "https://www.gamepix.com/play/police-pursuit" },
     { tag: "Event", text: "Memory Snap: the New Year special case opens Dec 26", link: "memory-snap/", until: "2026-12-25" },
     { tag: "Live now", text: "Memory Snap: play the New Year special case until Jan 8", link: "memory-snap/", from: "2026-12-26", until: "2027-01-08" },
@@ -19,7 +20,7 @@
     { tag: "Play free", text: "Water Plant Illusion: 15-level demo in your browser", link: "waterplant/" },
     { tag: "Play free", text: "Cubic Odyssey: all 25 levels of Season 1 in your browser", link: "cubicodyssey/" },
     { tag: "Play free", text: "Police Pursuit: chase demo in your browser", link: "police-pursuit/" },
-    { tag: "Out now", text: "Police Pursuit: free on iPhone and iPad", link: "police-pursuit/" },
+    { tag: "Out now", text: "Police Pursuit: free on iPhone and iPad", link: "police-pursuit/", from: "2027-03-01" },
     { tag: "Community", text: "Join the GG Studio community for news and updates", link: "community/" },
     { tag: "Coming 2028", text: "Water Plant Illusion: 150+ levels across 6 worlds", link: "waterplant/" },
     { tag: "Coming 2028", text: "Cubic Odyssey: 100 levels in 4 seasons", link: "cubicodyssey/" }
